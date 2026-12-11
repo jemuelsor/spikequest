@@ -2,6 +2,49 @@
 
 All notable changes to Quest (SPIKE Quest) are listed here, newest first.
 
+## v2.2.0 — 11 December 2026
+
+### Changed
+- **Hints now depend on difficulty:**
+
+  | Difficulty | Hint cost |
+  |---|---|
+  | Easy | 25 points |
+  | Normal | 50 points |
+  | Mixed | 50 points |
+  | Hard | No hints |
+
+  On Hard the hint button is replaced by a "No hints on Hard" label.
+- **Teacher screen redesign** (looks better on a projector):
+  - Lobby: a blue hero banner with large join-code tiles and the QR code, a "Game settings" card, and a "Players" card with robot tiles and a ready count.
+  - During the game: a header showing difficulty, topics and code, a large clock, and a stats strip with players, questions answered and class accuracy.
+  - Results: a gold winners banner with the same class stats above the parade.
+
+## v2.1.0 — 11 December 2026
+
+### New
+- **Difficulty setting** for class games and solo play:
+
+  | Difficulty | Question levels |
+  |---|---|
+  | Easy | Level 1 only |
+  | Normal | Levels 1–2 |
+  | Hard | Levels 2–3 |
+  | Mixed | All levels (default) |
+
+  The lobby shows how many questions match your topics. If there are fewer than 6, all levels are used so the game never runs out. Works with My questions too.
+- The teacher screen shows the difficulty next to the join code during a game.
+
+### Fixed
+- In a My questions game, the teacher's "Tricky questions" list sometimes showed text from the SPIKE questions instead of your own.
+
+## v2.0.1 — 11 December 2026
+
+### Fixed
+- Gear pictures now turn like real gears: both gears have the same size teeth, the teeth interlock instead of mirroring each other, and the speeds follow the tooth ratio (the small gear turns 3 times for every turn of the big gear).
+- Gears spin correctly on iPad Safari as well as Chrome.
+- The "Small (motor)" label is no longer hidden behind the big gear.
+
 ## v2.0.0 — 11 December 2026
 
 The big update: timed games, your own questions, a full robot creator, teacher controls and a new look.

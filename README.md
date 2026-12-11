@@ -5,7 +5,13 @@ A timed class quiz game for LEGO® SPIKE™ Prime robotics lessons. Students joi
 **Play:** https://jemuelsor.github.io/spikequest/
 **Teacher screen:** https://jemuelsor.github.io/spikequest/#host
 
-## What's new in v2.0.0
+## What's new in v2.2.0
+
+- **Hints depend on difficulty:** Easy 25 points, Normal and Mixed 50, Hard has no hints.
+- **New teacher screen:** big join-code tiles, grouped settings, player cards, and a live class stats strip (players, questions answered, class accuracy) that parents can read from outside.
+
+### Also in v2.1.0
+- Difficulty setting: Easy, Normal, Hard or Mixed
 - Timed games (3–15 min) with topic choice and 87 SPIKE Prime questions
 - My questions: paste your own set of 20+ questions
 - Robot creator: bodies, faces, hats, capes, wings and backgrounds
@@ -16,7 +22,7 @@ A timed class quiz game for LEGO® SPIKE™ Prime robotics lessons. Students joi
 
 ## Running a class game
 1. On the classroom computer, open the **teacher screen** link above.
-2. Choose the **game mode** (everyone for themselves, or team mode), the **game length**, and the **questions** (SPIKE questions with chosen topics, or My questions).
+2. Choose the **game mode** (everyone for themselves, or team mode), the **game length**, the **questions** (SPIKE questions with chosen topics, or My questions) and the **difficulty** (Easy, Normal, Hard or Mixed).
 3. Students **scan the QR code** on the screen, or open the play link and type the 5-letter code.
 4. Students type their name and style their robot. They appear in the lobby when they're ready.
 5. Press **Start game**. While it runs, you can **pause**, **add 1 minute** or **end the game**.
@@ -27,7 +33,7 @@ A timed class quiz game for LEGO® SPIKE™ Prime robotics lessons. Students joi
 **Hidden shortcut:** hold the logo for 1.5 seconds on a student screen to open the teacher screen.
 
 ## Playing alone
-On the join screen, tap **Play by myself**, then pick topics and 3, 5 or 10 minutes. This is good for early finishers or home practice.
+On the join screen, tap **Play by myself**, then pick topics, 3, 5 or 10 minutes, and a difficulty. This is good for early finishers or home practice.
 
 ## My questions
 Use your own questions for a lesson without touching the built-in ones.
@@ -48,7 +54,7 @@ Questions are saved on the computer you typed them on. Tablets receive them auto
 |---|---|
 | Level 1 / 2 / 3 question | 100 / 150 / 200 |
 | Streak bonus | +10 for 2 in a row, up to +50 |
-| Hint (removes a wrong answer) | −50, but a correct answer always still scores |
+| Hint (removes a wrong answer) | Easy −25 · Normal/Mixed −50 · Hard: no hints. A correct answer always still scores |
 | Skill challenge | up to 150 |
 
 After a wrong answer, Next stays locked for 3 seconds (5 seconds after 3 wrong in a row), so guessing fast doesn't pay.
@@ -71,7 +77,7 @@ Quest is built so more LEGO kits can be added. All SPIKE Prime content sits in o
 ## Updating
 1. Upload the new `index.html` (and any changed files) with **Add file → Upload files**.
 2. Add a new section at the top of `CHANGELOG.md`, and update `version` in the `KITS` block.
-3. Create a matching release under **Releases → Draft a new release**, for example `v2.1.0`.
+3. Create a matching release under **Releases → Draft a new release**, for example `v2.2.0`.
 
 ---
 Made for School of Robotics classes. LEGO® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor or endorse this project.

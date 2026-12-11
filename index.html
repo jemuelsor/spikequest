@@ -161,6 +161,29 @@ h2.sub{font-size:17px;font-weight:600;margin:0}
 .mqstat{margin-top:12px}.mqcount{font-size:18px;color:#8a5a00}.mqcount.ok{color:var(--grn)}.mqcount b{font-size:24px}.mqerr{margin:8px 0 0;padding-left:20px;color:var(--red);font-size:15px}
 .mqprev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:12px}.mqprev b{grid-column:1/-1;font-weight:600}.mqprev span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
 .ver{margin:26px 0 0;font-size:14px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.nohint{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:15px;padding:0 6px}
+.hhero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:28px;align-items:center;background:linear-gradient(135deg,#1777b3,#2ba6e3);color:#fff;border-radius:22px;padding:26px 30px;box-shadow:0 12px 30px rgba(27,140,201,.28)}
+.hhero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/22px 22px;pointer-events:none}.hhero>*{position:relative}
+.hhero .wm{font-size:34px;margin-bottom:10px}.hhero .wm1{color:#fff}.hhero h1{color:#fff;margin:0 0 6px;font-size:38px}.hhero p{margin:0;font-size:18px;opacity:.92}.hhero .hurl{margin-top:10px;font-size:15px;opacity:.8}
+.ctiles{display:flex;gap:10px}.ctiles span{display:grid;place-items:center;width:1.05em;height:1.3em;font-size:clamp(44px,5.2vw,74px);font-weight:800;color:#0f2b3d;background:#fff;border-radius:14px;box-shadow:inset 0 -6px 0 #d9e6ef,0 10px 20px rgba(0,0,0,.16)}
+.hhero .qr{width:170px;height:170px;border:0;box-shadow:0 10px 20px rgba(0,0,0,.16)}
+@media(max-width:1000px){.hhero{grid-template-columns:minmax(0,1fr) auto}.hhero .hh1{grid-column:1/-1}}
+.hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:20px;align-items:start}@media(max-width:900px){.hcols{grid-template-columns:minmax(0,1fr)}}
+.hcard{background:#f7fafc;border:1px solid var(--line);border-radius:20px;padding:20px 22px}.hcard h2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;margin:0 0 8px}.hcard h2 .ic{color:var(--blue)}
+.hlabel{font-weight:600;margin:16px 0 8px;font-size:16px;color:var(--soft)}
+.pcount{margin-left:auto;background:var(--yel);color:#3a2900;border-radius:999px;padding:3px 14px;font-size:16px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;min-height:150px}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 6px 8px;animation:pop .35s ease-out}.ptile b{font-weight:600;font-size:16px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptile small{font-size:13px;color:var(--grn)}.ptile.picking{opacity:.7}.ptile.picking small{color:var(--soft)}
+.pempty{grid-column:1/-1;display:grid;place-items:center;text-align:center;color:var(--soft);padding:16px}.pempty svg{opacity:.5;animation:bob 2.4s ease-in-out infinite}.pempty p{margin:6px 0 0}
+.hstart{width:100%;margin-top:18px;min-height:64px;font-size:22px}
+.htop{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#1777b3,#2ba6e3);color:#fff;border-radius:20px;padding:18px 22px;margin-bottom:16px;box-shadow:0 10px 26px rgba(27,140,201,.25)}
+.htop h1{color:#fff;margin:0 0 8px;display:flex;align-items:center;gap:10px}.htop.end{background:linear-gradient(135deg,#c98a00,#ffc61a);color:#3a2900}.htop.end h1{color:#3a2900}
+.hchips{display:flex;gap:8px;flex-wrap:wrap}.hchip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:500}.htop.end .hchip{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.6)}
+.htop .hclock{background:#fff;color:var(--blue);border-radius:16px;padding:6px 18px;font-size:40px}.htop .hclock.low{color:var(--red)}.htop .hclock.pz{color:var(--soft);font-size:28px}
+.hctl{display:flex;gap:10px;flex-wrap:wrap}.htop .big.ghostb{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none}.htop .big.red{box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}.hst{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 4px 14px rgba(15,43,61,.05)}
+.hst>.ic{width:46px;height:46px;padding:10px;border-radius:14px;background:#eaf5fc;color:var(--blue)}.hst:nth-child(2)>.ic{background:#fff5d6;color:#b07f00}.hst:nth-child(3)>.ic{background:#e6f6ee;color:var(--grn)}
+.hst b{display:block;font-size:34px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}.hst span{color:var(--soft);font-size:15px}
 .big.ghostb{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 12px rgba(15,43,61,.08)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{0%{transform:scale(.85)}70%{transform:scale(1.03)}100%{transform:scale(1)}}
@@ -190,7 +213,7 @@ let CODE='SPIKE1';
 // Everything that belongs to one LEGO kit lives here. The rest of the file is shared "Quest" code.
 // To add WeDo later: copy this block as KITS.wedo with its own name, topics, questions, levels,
 // jokes and coding-challenge blocks, then open the game with ?kit=wedo.
-const APP={name:'Quest',version:'2.0.0',date:'11 Dec 2026'};
+const APP={name:'Quest',version:'2.2.0',date:'11 Dec 2026'};
 const KITS={};
 KITS.spike={id:'spike',name:'SPIKE',full:'SPIKE Prime',
  topics:{hub:['The Hub','#1f6fd1'],mot:['Motors & sensors','#e3342f'],prog:['Programming','#8b4fd8'],gear:['Gears','#e08a00']},
@@ -424,12 +447,17 @@ const prof=()=>{store.p=store.p&&typeof store.p==='object'?store.p:{};const k=(S
   return P};
 const fmt=n=>Number(n).toLocaleString('en');
 function gearD(n,R){let d='',r=R-R*.18;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=Math.PI/n;const p=[[r,a-s*.5],[R,a-s*.3],[R,a+s*.3],[r,a+s*.5],[r,a+s*1.5]];p.forEach(([rr,aa],j)=>d+=(i||j?'L':'M')+(rr*Math.cos(aa)).toFixed(1)+' '+(rr*Math.sin(aa)).toFixed(1));}return d+'Z';}
-function gearSvg(x,y,n,R,col,cls,dur,label){return `<g transform="translate(${x} ${y})"><g class="${cls}" style="--d:${dur}s"><path d="${gearD(n,R)}" fill="${col}" stroke="#0003" stroke-width="2"/><circle r="${R*.22}" fill="#fff"/><path d="M${-R*.12} 0h${R*.24}M0 ${-R*.12}v${R*.24}" stroke="#555" stroke-width="4"/><circle cx="${R*.55}" cy="0" r="${R*.08}" fill="#fff"/></g><text y="${R+26}" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor">${label}</text></g>`;}
+// Meshing gears: same tooth size on both (radius grows with tooth count), centres one pitch-radius apart,
+// gear 2 turned half a tooth so its teeth sit in gear 1's gaps, and speeds set by the tooth ratio.
+const K_PITCH=4.4,TOOTH=10;
+function gearP(n){const rp=K_PITCH*n,o=rp+TOOTH/2,i=rp-TOOTH/2;let d='';for(let t=0;t<n;t++){const a=t/n*Math.PI*2,s=Math.PI/n,p=[[i,a-s*.5],[o,a-s*.28],[o,a+s*.28],[i,a+s*.5],[i,a+s*1.5]];p.forEach(([r,aa],j)=>d+=(t||j?'L':'M')+(r*Math.cos(aa)).toFixed(2)+' '+(r*Math.sin(aa)).toFixed(2))}return d+'Z'}
+function gearPair(n1,n2,lab1,lab2,t1,label){const r1=K_PITCH*n1,r2=K_PITCH*n2,w=r1+r2+(r1+r2)+TOOTH,x1=260-w/2+r1+TOOTH/2,x2=x1+r1+r2,cy=Math.max(r1,r2)+TOOTH/2+8,H=cy+Math.max(r1,r2)+TOOTH/2+34,t2=t1*n2/n1,off=n2%2?0:-180/n2;
+  const g=(n,col,cls,t,rot)=>{const R=K_PITCH*n;return `<g transform="rotate(${rot})"><g>${matchMedia('(prefers-reduced-motion: reduce)').matches?'':`<animateTransform attributeName="transform" type="rotate" from="0" to="${cls==='spinA'?360:-360}" dur="${t}s" repeatCount="indefinite"/>`}<path d="${gearP(n)}" fill="${col}" stroke="#0003" stroke-width="1.5"/><circle r="${Math.max(8,R*.22)}" fill="#fff"/><path d="M${-R*.11} 0h${R*.22}M0 ${-R*.11}v${R*.22}" stroke="#555" stroke-width="3.5"/><circle cx="${R*.6}" r="${Math.max(3,R*.07)}" fill="#fff"/></g></g>`};
+  return `<svg viewBox="0 0 520 ${Math.ceil(H)}" role="img" aria-label="${label}"><g transform="translate(${x1} ${cy})">${g(n1,'#1f6fd1','spinA',t1,0)}<text y="${Math.max(r1,r2)+TOOTH/2+24}" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor">${lab1}</text></g><g transform="translate(${x2} ${cy})">${g(n2,'#e08a00','spinB',t2,off)}<text y="${Math.max(r1,r2)+TOOTH/2+24}" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor">${lab2}</text></g></svg>`}
 function pic(k){
-  const defs='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e3342f"/></marker></defs>';
-  if(k==='mesh')return `<svg viewBox="0 0 520 220" role="img" aria-label="Two same size gears turning opposite ways">${defs}${gearSvg(190,95,16,70,'#1f6fd1','spinA',4,'Driver')}${gearSvg(325,95,16,70,'#e08a00','spinB',4,'Follower')}</svg>`;
-  if(k==='sb')return `<svg viewBox="0 0 520 250" role="img" aria-label="Small driver gear turning a big gear">${defs}${gearSvg(150,100,8,42,'#1f6fd1','spinA',1.5,'Small (motor)')}${gearSvg(300,100,24,112,'#e08a00','spinB',4.5,'Big')}</svg>`;
-  return `<svg viewBox="0 0 520 250" role="img" aria-label="Big driver gear turning a small gear">${defs}${gearSvg(175,100,24,112,'#1f6fd1','spinA',4.5,'Big (motor)')}${gearSvg(332,100,8,42,'#e08a00','spinB',1.5,'Small')}</svg>`;
+  if(k==='mesh')return gearPair(12,12,'Driver','Follower',4,'Two same size gears turning opposite ways');
+  if(k==='sb')return gearPair(8,24,'Small (motor)','Big',1.6,'Small driver gear turning a big gear, 3 times slower');
+  return gearPair(24,8,'Big (motor)','Small',4.8,'Big driver gear turning a small gear, 3 times faster');
 }
 // ---------- confetti ----------
 let CP=[],cRun=false;
@@ -443,7 +471,7 @@ function cStep(){const c=$('#conf'),x=c.getContext('2d');x.clearRect(0,0,c.width
 const STORE_KEY='spikeq1'; // robot looks, shared by every kit so students keep their robot
 let store={};try{store=JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){}
 if(!store||typeof store!=='object')store={};
-const S={role:'player',name:'',bd:0,fc:0,bs:0,tops:null,streak:0,joined:false,av:1,ht:0,bg:0,bk:0,endAt:0,dur:300000,hostEnd:0,ans:0,tt:null,queue:[],lastForced:false,gain:0,coins:0,idx:0,order:[],correct:0,meter:0,game:0,done:{},wrong:[],st:'join',gid:null,mode:'solo',power:null,dbl:false,practice:false};
+const S={role:'player',name:'',diff:'mixed',bd:0,fc:0,bs:0,tops:null,streak:0,joined:false,av:1,ht:0,bg:0,bk:0,endAt:0,dur:300000,hostEnd:0,ans:0,tt:null,queue:[],lastForced:false,gain:0,coins:0,idx:0,order:[],correct:0,meter:0,game:0,done:{},wrong:[],st:'join',gid:null,mode:'solo',power:null,dbl:false,practice:false};
 const save=()=>{applyBg();if(!S.name)return;const P=prof();P.av=S.av;P.ht=S.ht;P.bg=S.bg;P.bk=S.bk;P.bd=S.bd;P.fc=S.fc;P.bs=S.bs;try{localStorage.setItem(STORE_KEY,JSON.stringify(store))}catch(e){}};
 let room=null,soundOn=true,AC=null,roomTried=false;
 const need=()=>Math.min(6,3+S.game);
@@ -452,7 +480,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 function beep(f,d=.12,type='sine',v=.07,when=0){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 const sfx={good:()=>{beep(659,.14,'sine',.07);beep(988,.22,'sine',.06,.09)},bad:()=>{beep(330,.18,'triangle',.06);beep(262,.24,'triangle',.05,.12)},coin:()=>beep(1318,.07,'sine',.035),bump:()=>beep(150,.14,'triangle',.06)};
 $('#sound').onclick=()=>{soundOn=!soundOn;$('#sound').innerHTML=ICON(soundOn?'vol':'mute')+`<span>${soundOn?'Sound':'Muted'}</span>`;$('#sound').setAttribute('aria-pressed',soundOn)};
-const IC={'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', 'bulb':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>', 'pause':'<path d="M8 5v14M16 5v14"/>', 'play':'<path d="M7 4.5v15l12-7.5z"/>', 'plus':'<path d="M12 5v14M5 12h14"/>', 'flag':'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>', 'vol':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>', 'mute':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/>', 'target':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'},ICON=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const IC={'users':'<circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20v-1a6 6 0 0 0-4-5.6"/>','check':'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>','trophy':'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>','sliders':'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>','qmark':'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>','qr':'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>','clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', 'bulb':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>', 'pause':'<path d="M8 5v14M16 5v14"/>', 'play':'<path d="M7 4.5v15l12-7.5z"/>', 'plus':'<path d="M12 5v14M5 12h14"/>', 'flag':'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>', 'vol':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>', 'mute':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/>', 'target':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'},ICON=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const MG=gearD(8,17);
 let shownC=0;
 function coinsHud(){const el=$('#coins'),from=shownC,to=S.coins;cancelAnimationFrame(coinsHud.r);if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){shownC=to;el.textContent=fmt(to)}else{const t0=performance.now(),step=n=>{const k=Math.min(1,(n-t0)/450);shownC=Math.round(from+(to-from)*(1-(1-k)**3));el.textContent=fmt(shownC);if(k<1)coinsHud.r=requestAnimationFrame(step)};coinsHud.r=requestAnimationFrame(step)}teamBar()}
@@ -463,7 +491,7 @@ function hud(){
   teamBar();
 }
 let presT=0,presTimer=0;
-function pres(){saveSess();if(!room)return;clearTimeout(presTimer);const wait=350-(Date.now()-presT);if(wait>0){presTimer=setTimeout(pres,wait);return}presT=Date.now();const p=S.role==='host'?{role:'host',qset:H.qset,cq:H.qset==='custom'?H.cq:null,ph:H.ph,mode:H.mode,gid:H.gid,dur:H.dur,t0:H.t0,paused:H.paused,pausedAt:H.pausedAt,tops:H.tops,kick:H.kick,ren:H.ren}:{role:'player',id:MYID,mg:S.mgk|0,n:S.name,av:S.av,ht:S.ht,bg:S.bg,bk:S.bk,bd:S.bd,fc:S.fc,bs:S.bs,c:S.coins,q:S.ans,k:S.correct,st:S.st,gid:S.gid,w:S.wrong.slice(0,30),tp:topicStats()};room.presence(p).catch(()=>{})}
+function pres(){saveSess();if(!room)return;clearTimeout(presTimer);const wait=350-(Date.now()-presT);if(wait>0){presTimer=setTimeout(pres,wait);return}presT=Date.now();const p=S.role==='host'?{role:'host',diff:H.diff,qset:H.qset,cq:H.qset==='custom'?H.cq:null,ph:H.ph,mode:H.mode,gid:H.gid,dur:H.dur,t0:H.t0,paused:H.paused,pausedAt:H.pausedAt,tops:H.tops,kick:H.kick,ren:H.ren}:{role:'player',id:MYID,mg:S.mgk|0,n:S.name,av:S.av,ht:S.ht,bg:S.bg,bk:S.bk,bd:S.bd,fc:S.fc,bs:S.bs,c:S.coins,q:S.ans,k:S.correct,st:S.st,gid:S.gid,w:S.wrong.slice(0,30),tp:topicStats()};room.presence(p).catch(()=>{})}
 const newTT=()=>Object.fromEntries(Object.keys(TOP).map(k=>[k,[0,0]]));
 function topicStats(){return S.tt||newTT()}
 // ---------- networking: claude.ai room, or PeerJS when hosted elsewhere (GitHub Pages) ----------
@@ -502,6 +530,12 @@ function p2pJoin(code){return loadPeer().then(()=>new Promise((res,rej)=>{
 }))}
 function showQR(url){const el=$('#qr');if(!el)return;
   loadJs('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',()=>!!window.qrcode).then(()=>{const q=qrcode(0,'M');q.addData(url);q.make();if($('#qr'))$('#qr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}).catch(()=>{if($('#qr'))$('#qr').hidden=true})}
+// ---------- difficulty: which question levels can come up ----------
+const DIFF={mixed:['Mixed',[1,2,3],'All levels'],easy:['Easy',[1],'Level 1 only'],normal:['Normal',[1,2],'Levels 1–2'],hard:['Hard',[2,3],'Levels 2–3']},MINPOOL=6;
+const validDiff=d=>DIFF[d]?d:'mixed';
+// questions for these topics at this difficulty; if too few, fall back to all levels so a game never runs dry
+function poolFor(bank,tops,diff){const t=bank.map((_,i)=>i).filter(i=>tops.includes(bank[i].t)),lv=DIFF[validDiff(diff)][1],d=t.filter(i=>lv.includes(bank[i].l));return{list:d.length>=MINPOOL?d:t,full:d.length>=MINPOOL,n:d.length}}
+const diffSeg=(id,cur)=>`<div class="seg" id="${id}">${Object.keys(DIFF).map(k=>`<button data-d="${k}" class="${k===cur?'sel':''}">${DIFF[k][0]}</button>`).join('')}</div>`;
 // ---------- topics ----------
 const ALLT=Object.keys(TOP).filter(k=>k!=='my'),validTops=a=>{a=Array.isArray(a)?a.filter(k=>TOP[k]):[];return a.length?a:ALLT.slice()};
 function topicCards(sel){return ALLT.map(k=>{const qs=QS.filter(q=>q.t===k),c=l=>qs.filter(q=>q.l===l).length,on=sel.includes(k);
@@ -513,10 +547,12 @@ function topicPage(sel,done){sel=validTops(sel).slice();
 function soloPick(){S.st='wait';let sel=validTops(S.tops).slice(),mins=Math.round(S.dur/60000)||5;
   stage.innerHTML=`<h1>Set up your game</h1><p class="lead">Pick your topics and how long to play.</p><div class="tgrid" id="tg">${topicCards(sel)}</div>
   <p style="font-weight:600;margin:22px 0 8px">Time</p><div class="seg" id="dur">${[3,5,10].map(m=>`<button data-m="${m}">${m} min</button>`).join('')}</div>
+  <p style="font-weight:600;margin:22px 0 8px">Difficulty</p>${diffSeg('sdiff',validDiff(S.diff))}
   <div class="row" style="margin-top:24px"><button class="big" id="go">Start</button>${room?'':'<button class="ghost" id="bk">Back</button>'}</div>`;
-  const sd=()=>stage.querySelectorAll('#dur button').forEach(b=>b.classList.toggle('sel',+b.dataset.m===mins));sd();
+  const sd=()=>stage.querySelectorAll('#dur button').forEach(b=>b.classList.toggle('sel',+b.dataset.m===mins));sd();let dif=validDiff(S.diff);
+  $('#sdiff').onclick=e=>{const b=e.target.closest('button');if(!b)return;dif=b.dataset.d;stage.querySelectorAll('#sdiff button').forEach(x=>x.classList.toggle('sel',x===b));beep(700,.05)};
   $('#dur').onclick=e=>{const b=e.target.closest('button');if(!b)return;mins=+b.dataset.m;beep(700,.05);sd()};bindTopics($('#tg'),sel);
-  $('#go').onclick=()=>{S.cq=null;useBank(null);S.tops=sel;S.mode='solo';S.gid='solo';S.dur=mins*60000;S.hostEnd=0;countdown()};const bk=$('#bk');if(bk)bk.onclick=waitScreen}
+  $('#go').onclick=()=>{S.cq=null;useBank(null);S.tops=sel;S.diff=dif;S.mode='solo';S.gid='solo';S.dur=mins*60000;S.hostEnd=0;countdown()};const bk=$('#bk');if(bk)bk.onclick=waitScreen}
 // ---------- my questions: a teacher's own set, kept apart from the SPIKE bank ----------
 const MINQ=20,MAXQ=100,MYQ_KEY=KIT.id==='spike'?'sq-myq':'sq-myq-'+KIT.id;
 const MYQ_TEMPLATE=['Question | Right answer | Wrong 1 | Wrong 2 | Wrong 3 | Explanation (optional) | Level 1-3 (optional)',
@@ -542,7 +578,7 @@ function myQPage(done){const t=myQText();
   $('#mqcopy').onclick=()=>{try{navigator.clipboard.writeText(MYQ_TEMPLATE).then(()=>toast('Template copied'),()=>toast('Copy blocked. Type the format shown above.'))}catch(e){toast('Copy blocked. Type the format shown above.')}};
   $('#mqdone').onclick=()=>{try{localStorage.setItem(MYQ_KEY,$('#mq').value)}catch(e){}done()};stat()}
 // ---------- session: survive a refresh ----------
-const SKEY='sq-sess-'+KIT.id,KEEP=['cq','name','av','ht','bg','bk','bd','fc','bs','gid','mode','dur','hostEnd','endAt','coins','ans','correct','tt','wrong','streak','meter','game','power','dbl','tops','st','idx','lastQ','joined'];
+const SKEY='sq-sess-'+KIT.id,KEEP=['diff','cq','name','av','ht','bg','bk','bd','fc','bs','gid','mode','dur','hostEnd','endAt','coins','ans','correct','tt','wrong','streak','meter','game','power','dbl','tops','st','idx','lastQ','joined'];
 function saveSess(){try{const o=S.role==='host'?{role:'host',code:CODE,H}:{role:'player',code:CODE,S:Object.fromEntries(KEEP.map(k=>[k,S[k]]))};if(o.S&&o.S.st==='count')o.S.st='wait';if(o.S&&o.S.st==='game')o.S.st='quiz';sessionStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}
 function clearSess(){try{sessionStorage.removeItem(SKEY)}catch(e){}}
 function restorePlayer(sv){const o=sv.S||{};for(const k of KEEP)if(o[k]!==undefined)S[k]=o[k];S.role='player';S.practice=false;CODE=String(sv.code||CODE);
@@ -634,18 +670,18 @@ function startQuiz(list){
 const LV1=new Set(KIT.levels.easy),LV3=new Set(KIT.levels.hard);
 const JOKE=KIT.jokes;
 QS.forEach((q,i)=>{q.l=LV3.has(i)?3:LV1.has(i)?1:2;if(JOKE[i])q.a[3]=JOKE[i]});
-const PTS={1:100,2:150,3:200},HINT=50,streakBonus=n=>Math.min(50,Math.max(0,n-1)*10);
+const PTS={1:100,2:150,3:200},HINTC={easy:25,normal:50,mixed:50,hard:0},hintCost=()=>HINTC[validDiff(S.diff)],streakBonus=n=>Math.min(50,Math.max(0,n-1)*10);
 const lvlTag=l=>`<span class="lvl" title="Level ${l}">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}<b>Level ${l}</b></span>`;
 function question(){
   let qi;if(S.practice){if(S.idx>=S.order.length)return finish(S.lastForced);qi=S.order[S.idx]}
-  else{if(Date.now()>=S.endAt)return finish(true);if(!S.queue.length){const pool=QB.map((_,i)=>i).filter(i=>S.tops.includes(QB[i].t));S.queue=shuffle(pool.length?pool:QB.map((_,i)=>i));if(S.queue[S.queue.length-1]===S.lastQ)S.queue.unshift(S.queue.pop())}qi=S.queue.pop();S.lastQ=qi}
+  else{if(Date.now()>=S.endAt)return finish(true);if(!S.queue.length){const pool=poolFor(QB,S.tops,S.diff).list;S.queue=shuffle(pool.length?pool:QB.map((_,i)=>i));if(S.queue[S.queue.length-1]===S.lastQ)S.queue.unshift(S.queue.pop())}qi=S.queue.pop();S.lastQ=qi}
   S.st='quiz';pres();hud();
   const q=QB[qi],tp=TOP[q.t],opts=shuffle(q.a.map((t,i)=>({t,ok:i===0}))),base=PTS[q.l];
   stage.innerHTML=`<div class="qtop"><span class="tag" style="background:${tp[1]}">${tp[0]}</span>${lvlTag(q.l)}<span class="qnum">${S.practice?`Practice ${S.idx+1} of ${S.order.length}`:`Question ${S.idx+1} · worth ${base}`}</span>
-  ${S.streak>=2&&!S.practice?`<span class="streak">${FLAME}${S.streak} in a row</span>`:''}${S.dbl?'<span class="powon">Double coins ready!</span>':''}${S.power?`<button class="pow" id="pw">${powIcon()}Use ${POWERS[S.power].n}</button>`:''}<button class="helpb" id="helpb">${ICON('bulb')}Hint: remove a wrong answer</button></div>
+  ${S.streak>=2&&!S.practice?`<span class="streak">${FLAME}${S.streak} in a row</span>`:''}${S.dbl?'<span class="powon">Double coins ready!</span>':''}${S.power?`<button class="pow" id="pw">${powIcon()}Use ${POWERS[S.power].n}</button>`:''}${hintCost()?`<button class="helpb" id="helpb">${ICON('bulb')}Hint: remove a wrong answer</button>`:`<span class="nohint">${ICON('bulb')}No hints on Hard</span>`}</div>
   <div class="qprog"><b style="width:${S.practice?S.idx/S.order.length*100:Math.max(0,(S.endAt-Date.now())/S.dur*100)}%"></b></div><div class="qtext">${esc(q.q)}</div>${q.pic?`<div class="pic">${pic(q.pic)}</div>`:''}
-  <div class="answers">${opts.map((o,i)=>`<button class="ans a${i}" data-i="${i}"><span class="lt">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div class="hintnote" id="hn">Hints cost ${HINT} points, taken from what you win. A correct answer always still earns points.</div><div id="fb"></div>`;
-  let answered=false,helped=false;const hb=$('#helpb'),left=()=>opts.filter(o=>!o.ok&&!o.gone).length,hstate=()=>{hb.disabled=answered||helped||left()<=1;if(helped)hb.innerHTML=ICON('bulb')+'Hint used'};hstate();
+  <div class="answers">${opts.map((o,i)=>`<button class="ans a${i}" data-i="${i}"><span class="lt">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div class="hintnote" id="hn">${hintCost()?`Hints cost ${hintCost()} points on ${DIFF[validDiff(S.diff)][0]}, taken from what you win. A correct answer always still earns points.`:'Hard mode: no hints, just your robotics brain.'}</div><div id="fb"></div>`;
+  let answered=false,helped=false;const HC=hintCost(),hb=$('#helpb')||document.createElement('button'),left=()=>opts.filter(o=>!o.ok&&!o.gone).length,hstate=()=>{hb.disabled=!HC||answered||helped||left()<=1;if(helped)hb.innerHTML=ICON('bulb')+'Hint used'};hstate();
   hb.onclick=()=>{if(hb.disabled)return;const c=stage.querySelectorAll('.ans'),w=opts.map((o,i)=>i).filter(i=>!opts[i].ok&&!opts[i].gone);const i=w[Math.random()*w.length|0];opts[i].gone=1;c[i].classList.add('gone');c[i].disabled=true;helped=true;beep(600,.08);beep(400,.1,'sine',.12,.08);hstate()};
   const pw=$('#pw');if(pw)pw.onclick=()=>{if(answered)return;const k=S.power;S.power=null;beep(990);beep(1320,.2,'sine',.12,.1);
     if(k==='half'){let n=0;stage.querySelectorAll('.ans').forEach((b,i)=>{if(!opts[i].ok&&n<2&&!opts[i].gone){opts[i].gone=1;n++;b.classList.add('gone');b.disabled=true}})}
@@ -656,11 +692,11 @@ function question(){
     stage.querySelectorAll('.ans').forEach((x,i)=>{x.classList.add(opts[i].ok?'right':'dim');x.disabled=true;if(opts[i].ok)x.querySelector('.lt').textContent='✓'});if(!o.ok){b.classList.add('picked');b.querySelector('.lt').textContent='✕'}
     if(!S.practice){S.ans++;S.tt[q.t][1]++;if(o.ok)S.tt[q.t][0]++}
     const fb=$('#fb');let found='',parts=[];
-    if(o.ok){S.streak=(S.streak||0)+1;const win=S.dbl?base*2:base,sb=S.practice?0:streakBonus(S.streak),pts=Math.max(10,win+sb-(helped?HINT:0));
-      parts.push(`Level ${q.l} +${win}`);if(S.dbl)parts[0]+=' (doubled)';if(sb)parts.push(`streak +${sb}`);if(helped)parts.push(`hint −${HINT}`);
+    if(o.ok){S.streak=(S.streak||0)+1;const win=S.dbl?base*2:base,sb=S.practice?0:streakBonus(S.streak),pts=Math.max(10,win+sb-(helped?HC:0));
+      parts.push(`Level ${q.l} +${win}`);if(S.dbl)parts[0]+=' (doubled)';if(sb)parts.push(`streak +${sb}`);if(helped)parts.push(`hint −${HC}`);
       S.dbl=false;if(!S.practice)S.correct++;S.coins+=pts;S.meter++;sfx.good();confetti();S.lastPts=pts;
       if(!S.power&&!S.practice&&S.idx>=3&&Math.random()<0.08){S.power=shuffle(Object.keys(POWERS))[0];found=`<span class="found">${powIcon()} You found a power-up: ${POWERS[S.power].n}! ${POWERS[S.power].d}.</span>`;setTimeout(()=>{beep(1500,.1);beep(1800,.15,'sine',.1,.1)},500)}}
-    else{S.streak=0;if(helped){S.coins=Math.max(0,S.coins-HINT);parts.push(`hint −${HINT}`)}if(!S.practice&&!S.wrong.includes(qi))S.wrong.push(qi);sfx.bad()}
+    else{S.streak=0;if(helped){S.coins=Math.max(0,S.coins-HC);parts.push(`hint −${HC}`)}if(!S.practice&&!S.wrong.includes(qi))S.wrong.push(qi);sfx.bad()}
     const unlock=S.meter>=need()&&!S.practice;
     fb.className='fb '+(o.ok?'good':'bad');
     fb.innerHTML=(o.ok?`<b>Correct · +${S.lastPts}</b>`:`<b>Not quite</b>`)+`<span>${esc(q.e)}${parts.length?`<small class="brk">${parts.join(' · ')}</small>`:''}</span><button class="big" id="nx">${unlock?'Skill challenge':'Next'}</button>${found}`;
@@ -858,7 +894,7 @@ function onRoom(){
   const h=hostP();
   if(h&&Array.isArray(h.kick)&&h.kick.includes(MYID)&&S.st!=='join'){kicked();return}
   if(h&&h.ren&&typeof h.ren[MYID]==='string'){const nn=String(h.ren[MYID]).replace(/\s+/g,' ').trim().slice(0,16);if(nn&&nn!==S.name){S.name=nn;pres();toast('Your teacher changed your name to '+nn)}}
-  if(S.st==='wait'){if(h&&h.ph==='play'&&h.gid){S.gid=h.gid;S.mode=h.mode==='team'?'team':'solo';S.dur=Math.min(3600000,Math.max(60000,+h.dur||300000));S.hostEnd=(+h.t0||0)+S.dur;if(h.qset==='custom'&&Array.isArray(h.cq)&&h.cq.length>=MINQ){S.cq=h.cq;useBank(h.cq);S.tops=['my']}else{S.cq=null;useBank(null);S.tops=validTops(h.tops)}countdown();return}waitRender()}
+  if(S.st==='wait'){if(h&&h.ph==='play'&&h.gid){S.gid=h.gid;S.mode=h.mode==='team'?'team':'solo';S.dur=Math.min(3600000,Math.max(60000,+h.dur||300000));S.hostEnd=(+h.t0||0)+S.dur;if(h.qset==='custom'&&Array.isArray(h.cq)&&h.cq.length>=MINQ){S.cq=h.cq;useBank(h.cq);S.tops=['my']}else{S.cq=null;useBank(null);S.tops=validTops(h.tops)}S.diff=validDiff(h.diff);countdown();return}waitRender()}
   if(h&&h.ph==='play'&&h.gid===S.gid&&S.gid!=='solo'&&['quiz','game','count'].includes(S.st)){const nd=Math.min(3600000,Math.max(60000,+h.dur||S.dur)),he=(+h.t0||0)+nd,now=Date.now();
     S.paused=!!h.paused;if(S.paused){S.pausedLeft=Math.max(0,he-(+h.pausedAt||now));S.endAt=now+S.pausedLeft}else if(he-now>-60000&&he-now<=nd+5000)S.endAt=he;else if(nd!==S.dur)S.endAt+=nd-S.dur;
     if(nd>S.dur&&!S.paused)toast('Your teacher added 1 minute');S.dur=nd;S.hostEnd=he;pauseOverlay(S.paused)}
@@ -868,7 +904,7 @@ function onRoom(){
 }
 // ---------- host ----------
 setInterval(()=>{if(S.role!=='host'||H.ph!=='play')return;const left=H.t0+H.dur-(H.paused?H.pausedAt:Date.now()),el=$('#htime');if(el){el.textContent=(H.paused?'Paused · ':'')+fmtT(Math.min(H.dur,left));el.classList.toggle('low',left<30000&&!H.paused);el.classList.toggle('pz',H.paused)}if(!H.paused&&left<=-1500){H.ph='end';pres();hostRender()}},250);
-const H={qset:'spike',cq:null,ph:'lobby',mode:'solo',gid:null,dur:300000,t0:0,paused:false,pausedAt:0,tops:ALLT.slice(),kick:[],ren:{}};
+const H={diff:'mixed',qset:'spike',cq:null,ph:'lobby',mode:'solo',gid:null,dur:300000,t0:0,paused:false,pausedAt:0,tops:ALLT.slice(),kick:[],ren:{}};
 function teamRobot(){return `<svg class="tr" viewBox="0 0 300 300" role="img" aria-label="Team robot being built">
 <g class="part" id="tp5"><rect x="144" y="20" width="12" height="40" rx="4" fill="#555"/><circle cx="150" cy="20" r="14" fill="#ffcc1a"/></g>
 <g class="part" id="tp4"><rect x="30" y="120" width="40" height="18" rx="9" fill="#888"/><rect x="230" y="120" width="40" height="18" rx="9" fill="#888"/><path d="${gearD(8,22)}" transform="translate(30 129)" fill="#e08a00"/><path d="${gearD(8,22)}" transform="translate(270 129)" fill="#e08a00"/></g>
@@ -883,31 +919,41 @@ function hostScreen(restore){
 function hostRender(){
   if(!room){stage.innerHTML=`<h1>Teacher screen</h1><p class="lead">${roomTried?(P2P?'Can\'t start the live game. Check this computer is online, then try again.':'This page can\'t connect to the live game. Open the game\'s claude.ai link in its own browser tab (not the side panel), signed in to claude.ai, then try again.'):'Starting the game…'}</p>${roomTried?'<button class="big blue" id="rt">Try again</button> ':''}<button class="ghost" id="bk">Back to player screen</button>`;const rt=$('#rt');if(rt)rt.onclick=()=>location.reload();$('#bk').onclick=()=>joinScreen();return}
   if(H.ph==='lobby'){
-    stage.innerHTML=`<div class="hcode"><div><h1>Join ${KITNAME}</h1><p class="lead">${P2P?'Scan the QR code with your tablet, or open the game and type this code:':'1. Open the game link on your tablet.<br>2. Type this code:'}</p><div class="joinrow"><div class="codebox"><div class="c">${CODE}</div></div>${P2P?`<div class="qr" id="qr"></div>`:''}</div>${P2P?`<p class="note" style="margin-top:12px">${esc(location.host+location.pathname)}</p>`:''}</div>
-    <div><p style="font-weight:600;margin:0 0 8px">Game mode</p><div class="seg" id="mode"><button data-m="solo">Everyone for themselves</button><button data-m="team">Team mode</button></div>
-    <p class="note" id="mdesc"></p><p style="font-weight:600;margin:18px 0 8px">Game length</p><div class="seg" id="dur">${[3,5,10,15].map(m=>`<button data-d="${m}">${m} min</button>`).join('')}</div><p style="font-weight:600;margin:18px 0 8px">Questions</p><div class="seg" id="qset"><button data-q="spike">${KIT.name} questions</button><button data-q="custom">My questions · <span id="mqn">0</span></button></div><div class="row" style="margin-top:4px"><button class="ghost" id="mqedit" style="text-decoration:underline">Edit my questions</button><span class="note" id="mqnote" style="margin:0"></span></div>
-    <div id="toprow"><p style="font-weight:600;margin:18px 0 8px">Topics</p><div class="row"><span id="tsum" class="note" style="margin:0"></span><button class="ghost" id="tbtn" style="text-decoration:underline">Choose topics</button></div></div><p style="font-weight:600;margin:18px 0 0" id="pcount">Players</p><p class="note" style="margin:2px 0 0">Tap a player to rename or remove them.</p><div class="chips" id="hp" style="justify-content:flex-start"></div>
-    <button class="big" id="start">Start game</button></div></div><p class="ver">${VERSION_LINE}</p>`;
+    stage.innerHTML=`<section class="hhero"><div class="hh1">${wordmark()}<h1>Join the game</h1><p>${P2P?'Scan the QR code, or open the game on your tablet and type this code.':'Open the game link on your tablet and type this code.'}</p>${P2P?`<p class="hurl">${esc(location.host+location.pathname)}</p>`:''}</div>
+    <div class="ctiles" aria-label="Join code ${CODE}">${[...CODE].map(c=>`<span>${esc(c)}</span>`).join('')}</div>${P2P?`<div class="qr" id="qr"></div>`:''}</section>
+    <div class="hcols"><section class="hcard"><h2>${ICON('sliders')}Game settings</h2>
+    <p class="hlabel">Game mode</p><div class="seg" id="mode"><button data-m="solo">Everyone for themselves</button><button data-m="team">Team mode</button></div><p class="note" id="mdesc" style="margin:6px 0 0"></p>
+    <p class="hlabel">Game length</p><div class="seg" id="dur">${[3,5,10,15].map(m=>`<button data-d="${m}">${m} min</button>`).join('')}</div>
+    <p class="hlabel">Questions</p><div class="seg" id="qset"><button data-q="spike">${KIT.name} questions</button><button data-q="custom">My questions · <span id="mqn">0</span></button></div><div class="row" style="margin-top:4px"><button class="ghost" id="mqedit" style="text-decoration:underline">Edit my questions</button><span class="note" id="mqnote" style="margin:0"></span></div>
+    <div id="toprow"><p class="hlabel">Topics</p><div class="row"><span id="tsum" class="note" style="margin:0"></span><button class="ghost" id="tbtn" style="text-decoration:underline">Choose topics</button></div></div>
+    <p class="hlabel">Difficulty</p>${diffSeg('diff',H.diff)}<p class="note" id="dnote" style="margin:6px 0 0"></p></section>
+    <section class="hcard"><h2>${ICON('users')}Players <span class="pcount" id="pcount">0 ready</span></h2><p class="note" style="margin:0 0 12px">Tap a player to rename or remove them.</p><div class="pgrid" id="hp"></div>
+    <button class="big hstart" id="start">${ICON('play')}Start game</button></section></div><p class="ver">${VERSION_LINE}</p>`;
     if(P2P)showQR(location.origin+location.pathname+'?code='+CODE);
     const setMode=()=>{stage.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('sel',b.dataset.m===H.mode));$('#mdesc').textContent=H.mode==='team'?'Everyone\'s coins build one big team robot together.':'Each player collects coins. Biggest pile wins.';pres()};
     stage.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{H.mode=b.dataset.m;setMode()});setMode();
     const setDur=()=>stage.querySelectorAll('#dur button').forEach(b=>b.classList.toggle('sel',+b.dataset.d*60000===H.dur));stage.querySelectorAll('#dur button').forEach(b=>b.onclick=()=>{H.dur=+b.dataset.d*60000;setDur();pres()});setDur();
     $('#tsum').textContent=H.tops.length===ALLT.length?'All topics':H.tops.map(k=>TOP[k][0]).join(', ');$('#tbtn').onclick=()=>topicPage(H.tops,sel=>{H.tops=sel;pres();hostRender()});
-    const setQ=()=>{const r=myQ(),n=r.qs.length;if(H.qset==='custom'&&n<MINQ)H.qset='spike';H.cq=H.qset==='custom'?r.qs:null;$('#mqn').textContent=n;
+    const setQ=()=>{const r=myQ(),n=r.qs.length;if(H.qset==='custom'&&n<MINQ)H.qset='spike';H.cq=H.qset==='custom'?r.qs:null;useBank(H.cq);$('#mqn').textContent=n;
       stage.querySelectorAll('#qset button').forEach(b=>b.classList.toggle('sel',b.dataset.q===H.qset));$('#toprow').hidden=H.qset==='custom';
-      $('#mqnote').textContent=n<MINQ?`${n} saved · need at least ${MINQ}`:`${n} saved on this computer`;pres()};
+      $('#mqnote').textContent=n<MINQ?`${n} saved · need at least ${MINQ}`:`${n} saved on this computer`;dnote();pres()};
+    const dnote=()=>{const p=poolFor(QB,H.qset==='custom'?['my']:validTops(H.tops),H.diff);
+      $('#dnote').textContent=`${DIFF[H.diff][2]} · `+(p.full?`${p.n} questions`:`only ${p.n} at this difficulty, so all levels will be used`)};
+    $('#diff').onclick=e=>{const b=e.target.closest('button');if(!b)return;H.diff=b.dataset.d;stage.querySelectorAll('#diff button').forEach(x=>x.classList.toggle('sel',x===b));beep(700,.05);dnote();pres()};
     $('#qset').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q==='custom'&&myQ().qs.length<MINQ){toast(`Add at least ${MINQ} questions first`);myQPage(()=>hostRender());return}H.qset=b.dataset.q;beep(700,.05);setQ()};
     $('#mqedit').onclick=()=>myQPage(()=>hostRender());setQ();
     $('#start').onclick=()=>{H.gid=Date.now();H.t0=H.gid+3000;H.paused=false;H.pausedAt=0;H.ph='play';pres();beep(880);hostRender()};
   }else if(H.ph==='play'){
-    stage.innerHTML=`<div class="hbar"><h1 style="margin:0">${H.mode==='team'?'Build the team robot':'Leaderboard'}</h1><span class="sp"></span><span class="hclock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span id="htime"></span></span><span class="lead" style="margin:0">Code <b>${CODE}</b></span><button class="big ghostb" id="pause">${ICON(H.paused?'play':'pause')}${H.paused?'Resume':'Pause'}</button><button class="big ghostb" id="addm">${ICON('plus')}1 min</button><button class="big red" id="end">${ICON('flag')}End game</button></div>
+    stage.innerHTML=`<section class="htop"><div><h1>${H.mode==='team'?'Build the team robot':'Leaderboard'}</h1><div class="hchips"><span class="hchip">${DIFF[H.diff][0]}</span><span class="hchip">${H.qset==='custom'?'My questions':(H.tops.length===ALLT.length?'All topics':H.tops.map(k=>TOP[k][0]).join(', '))}</span><span class="hchip">Code ${CODE}</span></div></div><span class="sp"></span><span class="hclock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span id="htime"></span></span><div class="hctl"><button class="big ghostb" id="pause">${ICON(H.paused?'play':'pause')}${H.paused?'Resume':'Pause'}</button><button class="big ghostb" id="addm">${ICON('plus')}1 min</button><button class="big red" id="end">${ICON('flag')}End game</button></div></section>
+    <div class="hstats"><div class="hst">${ICON('users')}<div><b id="sP">0</b><span>Players</span></div></div><div class="hst">${ICON('qmark')}<div><b id="sA">0</b><span>Questions answered</span></div></div><div class="hst">${ICON('check')}<div><b id="sC">–</b><span>Class accuracy</span></div></div></div>
     ${H.mode==='team'?`<div class="team"><div>${teamRobot()}</div><div><div class="qtext" id="tpct">0% built</div><div class="bigbar"><b id="tbig" style="width:0"></b></div><p class="lead" id="ttot"></p><div class="lb" id="lb"></div></div></div><aside class="mastery wide"><h2>${ICON('target')}Topic mastery</h2><div id="mast"></div></aside>`:`<div class="hgrid"><div class="lb" id="lb"></div><aside class="mastery"><h2>${ICON('target')}Topic mastery</h2><div id="mast"></div></aside></div>`}
     <div class="rev"><h2>Tricky questions so far</h2><div id="rv"></div></div>`;
     $('#end').onclick=()=>confirmDlg('End the game now?','Every tablet will go to the results.','End game',()=>{H.paused=false;H.ph='end';pres();hostRender()});
     $('#pause').onclick=()=>{if(!H.paused){H.paused=true;H.pausedAt=Date.now()}else{H.t0+=Date.now()-H.pausedAt;H.paused=false;H.pausedAt=0}$('#pause').innerHTML=ICON(H.paused?'play':'pause')+(H.paused?'Resume':'Pause');pres();beep(700,.08)};
     $('#addm').onclick=()=>{H.dur=Math.min(3600000,H.dur+60000);pres();beep(900,.08);toast('Added 1 minute')};
   }else{
-    stage.innerHTML=`<div class="hbar"><h1 style="margin:0">${H.mode==='team'?'Team results':'Winners'}</h1><span class="sp"></span><button class="big" id="new">New game</button></div><div id="hres"></div><div class="rev"><h2>What to practise</h2><div id="rv"></div></div><p class="ver">${VERSION_LINE}</p>`;
+    stage.innerHTML=`<section class="htop end"><div><h1>${ICON('trophy')}${H.mode==='team'?'Team results':'Winners'}</h1><div class="hchips"><span class="hchip">${DIFF[H.diff][0]}</span><span class="hchip">${Math.round(H.dur/60000)} min game</span></div></div><span class="sp"></span><button class="big" id="new">${ICON('play')}New game</button></section>
+    <div class="hstats"><div class="hst">${ICON('users')}<div><b id="sP">0</b><span>Players</span></div></div><div class="hst">${ICON('qmark')}<div><b id="sA">0</b><span>Questions answered</span></div></div><div class="hst">${ICON('check')}<div><b id="sC">–</b><span>Class accuracy</span></div></div></div><div id="hres"></div><div class="rev"><h2>What to practise</h2><div id="rv"></div></div><p class="ver">${VERSION_LINE}</p>`;
     $('#new').onclick=()=>{H.ph='lobby';H.gid=null;H.kick=[];pres();hostRender()};confetti();sfx.good();
   }
   hostUpdate();
@@ -915,8 +961,8 @@ function hostRender(){
 function hostUpdate(){
   if(!room)return;const all=playersAll();
   if(H.ph==='lobby'){const L=all.filter(p=>['name','robot','wait'].includes(p.st));const hp=$('#hp');if(!hp)return;
-    hp.innerHTML=L.length?L.map(p=>`<div class="chip tap" data-pid="${esc(p.id)}">${avatar(p.av,p.ht,40,undefined,p.bg,p.bk,p.bd,p.fc,p.bs)}${esc(p.n)}${p.st==='wait'?'':' <span class="note" style="margin:0">picking…</span>'}</div>`).join(''):'<span class="note">Nobody yet. Waiting for players…</span>';
-    $('#pcount').textContent=`Players (${L.filter(p=>p.st==='wait').length} ready)`;return}
+    hp.innerHTML=L.length?L.map(p=>`<div class="ptile tap${p.st==='wait'?'':' picking'}" data-pid="${esc(p.id)}">${avatar(p.av,p.ht,64,undefined,p.bg,p.bk,p.bd,p.fc,p.bs)}<b>${esc(p.n)}</b><small>${p.st==='wait'?'Ready':'Styling robot…'}</small></div>`).join(''):`<div class="pempty">${avatar(1,0,72)}<p>Waiting for players to join…</p></div>`;
+    $('#pcount').textContent=`${L.filter(p=>p.st==='wait').length} ready`;return}
   const L=all.filter(p=>p.gid===H.gid).sort((a,b)=>b.c-a.c);
   if(H.ph==='play'){
     const top=Math.max(1,...L.map(p=>p.c)),stx={quiz:'Answering questions',done:'Finished',count:'Starting…'};
@@ -927,6 +973,7 @@ function hostUpdate(){
   }else{const hr=$('#hres');if(hr){if(H.mode==='team'){const tot=L.reduce((a,p)=>a+p.c,0),goal=Math.max(1,L.length)*Math.round(H.dur/60000)*350,pct=Math.min(100,Math.round(tot/goal*100));
       hr.innerHTML=`<div class="team"><div>${teamRobot()}</div><div><div class="qtext">${pct>=100?'You built the robot together!':'The team built '+pct+'% of the robot!'}</div><p class="lead">${tot} coins together</p></div></div>`+parade(L);[15,35,55,75,95].forEach((th,i)=>{const g=$('#tp'+(i+1));if(g)g.classList.toggle('off',pct<th)})}
     else hr.innerHTML=parade(L)+rankList(L)}}
+  const sP=$('#sP');if(sP){const a=L.reduce((x,p)=>x+p.q,0),k=L.reduce((x,p)=>x+p.k,0);sP.textContent=L.length;$('#sA').textContent=fmt(a);$('#sC').textContent=a?Math.round(k/a*100)+'%':'–'}
   const ms=$('#mast');if(ms)ms.innerHTML=mastery(L);
   const rv=$('#rv');if(rv)rv.innerHTML=review(L);
 }
@@ -954,7 +1001,7 @@ document.title=KITNAME;$('#logo').innerHTML=wordmark();$('#logo').setAttribute('
 hud();
 stage.addEventListener('click',e=>{if(S.role!=='host')return;const t=e.target.closest('[data-pid]');if(t&&t.dataset.pid)openPlayer(t.dataset.pid)});
 {let sv=null;try{sv=JSON.parse(sessionStorage.getItem(SKEY)||'null')}catch(e){}
- if(location.hash==='#host'){if(sv&&sv.role==='host'&&sv.H){CODE=String(sv.code||CODE);const h=sv.H;H.ph=['lobby','play','end'].includes(h.ph)?h.ph:'lobby';H.mode=h.mode==='team'?'team':'solo';H.gid=h.gid||null;H.dur=+h.dur||300000;H.t0=+h.t0||0;H.paused=!!h.paused;H.pausedAt=+h.pausedAt||0;H.tops=validTops(h.tops);H.qset=h.qset==='custom'?'custom':'spike';H.cq=Array.isArray(h.cq)?h.cq:null;H.kick=Array.isArray(h.kick)?h.kick:[];H.ren=h.ren&&typeof h.ren==='object'?h.ren:{};hostScreen(true)}else hostScreen()}
+ if(location.hash==='#host'){if(sv&&sv.role==='host'&&sv.H){CODE=String(sv.code||CODE);const h=sv.H;H.ph=['lobby','play','end'].includes(h.ph)?h.ph:'lobby';H.mode=h.mode==='team'?'team':'solo';H.gid=h.gid||null;H.dur=+h.dur||300000;H.t0=+h.t0||0;H.paused=!!h.paused;H.pausedAt=+h.pausedAt||0;H.tops=validTops(h.tops);H.qset=h.qset==='custom'?'custom':'spike';H.diff=validDiff(h.diff);H.cq=Array.isArray(h.cq)?h.cq:null;useBank(H.qset==='custom'?H.cq:null);H.kick=Array.isArray(h.kick)?h.kick:[];H.ren=h.ren&&typeof h.ren==='object'?h.ren:{};hostScreen(true)}else hostScreen()}
  else if(sv&&sv.role==='player'&&sv.S&&sv.S.name)restorePlayer(sv);else joinScreen()}
 if(window.claude&&claude.use){
   claude.use('room').then(r=>{roomTried=true;if(r){room=r;r.onPeers(roomSoon,()=>{room=null;onRoom();if(S.role==='host')hostRender();waitRender()});pres()}if(S.role==='host')hostRender();else waitRender();onRoom()}).catch(()=>{roomTried=true;waitRender()});
