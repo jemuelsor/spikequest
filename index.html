@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIKE Quest</title>
+<meta name="claude:search" content="A class quiz game about LEGO SPIKE Prime robotics: the hub, motors and sensors, word-block programming and gears. The teacher opens a big-screen host with a join code and a live leaderboard or team robot; students join on tablets, answer bright colour-brick questions, earn coins and unlock arcade minigames. Like a Kahoot-style classroom quiz with a LEGO workshop look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful robotics club for 9–12 year olds building with SPIKE Prime — bouncy, never stressful.
+   IDEA: a LEGO workshop table: bright studded plates, gears, a robot that is "you"; the host screen is the class TV.
+   PICTURE: the quiz card on tablets; on the host, a giant join code, then a live leaderboard or a team robot being built.
+   COLOUR and TYPE: School of Robotics light blue + yellow with a thin red stripe; red/blue/yellow/green answer bricks; Fredoka.
+   LAYOUT: player = top bar + one card; host = full-width big-type board for a shared screen. */
+:root{color-scheme:light;
+--bg:light-dark(#f3fbff,#0e2230);--plate:light-dark(#a7dcf7,#17668f);--card:light-dark(#ffffff,#16303f);
+--ink:light-dark(#0f2b3d,#eaf6fc);--soft:light-dark(#4a6a7c,#a3c3d4);--blue:#2ba6e3;--yel:#ffcc1a;
+--red:#e3342f;--grn:#26a65b;--pur:#8b4fd8;--line:light-dark(#cbe8f7,#244a5e)}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;
+background-image:radial-gradient(circle at 12px 12px,light-dark(#e0f3fc,#13303f) 6px,transparent 7px);background-size:24px 24px;min-height:100vh}
+.stage,header{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{touch-action:manipulation;font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+header{display:flex;align-items:center;gap:14px;padding:10px max(3vw,12px);background:var(--plate);color:light-dark(#0f2b3d,#fff);flex-wrap:wrap;box-shadow:0 4px 0 var(--red)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px}
+.logo svg{width:38px;height:38px;animation:spin 8s linear infinite}
+.coins{margin-left:auto;display:flex;align-items:center;gap:6px;background:#0003;border-radius:999px;padding:4px 14px 4px 6px;font-weight:600;font-size:20px}
+.coin{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,var(--yel) 55%,#d49a00);box-shadow:inset 0 -2px 0 #b07f00;flex:none;display:inline-block}
+.meter{display:flex;gap:4px;align-items:center}.meter i{width:26px;height:26px;border-radius:50%;background:#0003;display:grid;place-items:center;transition:.3s}
+.meter i.on{background:var(--yel);transform:scale(1.15)}.meter i svg{width:18px;height:18px}
+.teambar{flex-basis:100%;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}.teambar .tb{flex:1;height:14px;border-radius:9px;background:#0003;overflow:hidden}.teambar .tb b{display:block;height:100%;background:var(--yel);transition:width .6s}
+.iconbtn{background:#fff6;color:inherit;min-height:44px;min-width:44px;padding:0 12px;font-weight:600}
+.wrap{max-width:940px;margin:0 auto;padding:20px max(3vw,12px) 40px}.host .wrap{max-width:1400px}
+.stage{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,34px);box-shadow:0 6px 0 var(--line);min-height:460px;position:relative}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--soft);margin:0 0 20px;font-size:20px}
+.codein{font:inherit;font-size:44px;font-weight:700;letter-spacing:8px;text-align:center;text-transform:uppercase;padding:10px;border-radius:18px;border:4px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,380px);min-height:84px}
+.err{color:var(--red);font-weight:600;min-height:28px;margin:8px 0}
+.avs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 22px;max-width:520px}.avs button{background:var(--bg);padding:10px;min-height:110px;box-shadow:0 5px 0 var(--line)}
+.avs button.sel{outline:5px solid var(--blue)}.avs svg{width:84px;height:84px;display:block;margin:auto}
+.big{background:var(--yel);color:#3b2a00;font-size:24px;font-weight:700;padding:0 34px;min-height:66px;box-shadow:0 6px 0 #c99700;transition:transform .1s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c99700}.big:disabled{opacity:.45;cursor:default}
+.big.blue{background:var(--blue);color:#fff;box-shadow:0 6px 0 #1a7fb3}.big.red{background:var(--red);color:#fff;box-shadow:0 6px 0 #a3201c}
+.ghost{background:transparent;color:var(--soft);text-decoration:underline;font-size:15px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tag{border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px;color:#fff}
+.qnum{color:var(--soft);font-weight:500}
+.say{margin-left:auto;background:var(--bg);padding:0 16px;font-weight:600;box-shadow:0 3px 0 var(--line)}
+.pow{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#8b4fd8,#c04fd8);color:#fff;font-weight:700;padding:0 18px;box-shadow:0 4px 0 #5b2a9e;animation:glow 1.2s ease-in-out infinite alternate}
+.pow svg{width:28px;height:28px}.powon{background:#fff3c4;color:#6b4a00;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.qtext{font-size:clamp(24px,3.6vw,34px);font-weight:600;line-height:1.2;margin:6px 0 16px;text-wrap:balance}
+.pic{background:var(--bg);border-radius:18px;margin:0 0 16px;padding:8px}.pic svg{display:block;width:100%;height:auto;max-height:230px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.answers{grid-template-columns:minmax(0,1fr)}}
+.ans{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;font-size:22px;font-weight:600;padding:14px 16px;min-height:86px;border-radius:18px;transition:transform .1s,opacity .3s}
+.ans svg{width:34px;height:34px;flex:none}.ans:active{transform:translateY(3px)}
+.a0{background:var(--red);box-shadow:0 6px 0 #a3201c}.a1{background:var(--blue);box-shadow:0 6px 0 #1a7fb3}
+.a2{background:#e8a400;box-shadow:0 6px 0 #a87600}.a3{background:var(--grn);box-shadow:0 6px 0 #18763f}
+.ans.dim{opacity:.3}.ans.gone{opacity:.12}.ans.right{outline:6px solid var(--yel);opacity:1;animation:pop .4s}
+.fb{margin-top:18px;border-radius:18px;padding:16px 18px;font-size:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fb.good{background:light-dark(#dcf5e5,#1d4a30)}.fb.bad{background:light-dark(#fff1d6,#4a3a1a)}
+.fb b{font-size:24px}.fb .big{margin-left:auto;min-height:58px;font-size:20px}.fb .found{flex-basis:100%;color:var(--pur);font-weight:700}
+canvas{display:block;width:100%;height:auto;border-radius:18px;background:#bfe6ff;touch-action:none}
+.gamehud{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:22px;font-weight:600;gap:10px;flex-wrap:wrap}
+.timer{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:12px}.timer b{display:block;height:100%;background:var(--red)}
+.center{text-align:center}.count{font-size:120px;font-weight:700;color:var(--blue);line-height:1;animation:pop .6s}
+.bob{animation:bob 1.6s ease-in-out infinite;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0 24px}.chip{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:6px 18px 6px 6px;font-weight:600;font-size:20px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 22px}
+.topic{background:var(--bg);border-radius:16px;padding:12px 14px}.topic b{font-size:26px;display:block}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:10px 0 24px;flex-wrap:wrap}
+.pod{text-align:center;width:150px}.pod .blk{border-radius:12px 12px 0 0;color:#fff;font-size:36px;font-weight:700;display:grid;place-items:center}
+.pod .pn{font-weight:700;font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:15px;color:var(--soft);margin-top:18px}
+/* host */
+.hcode{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:800px){.hcode{grid-template-columns:minmax(0,1fr)}}
+.codebox{background:var(--blue);color:#fff;border-radius:24px;padding:24px;text-align:center}.codebox .c{font-size:clamp(64px,10vw,130px);font-weight:700;letter-spacing:10px;line-height:1}
+.seg{display:inline-flex;background:var(--bg);border-radius:18px;padding:5px;gap:5px;flex-wrap:wrap}.seg button{padding:0 20px;font-weight:600;font-size:19px;background:transparent}.seg button.sel{background:var(--card);box-shadow:0 3px 0 var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.hbar .sp{flex:1}
+.lb{display:grid;gap:12px}
+.lbr{display:grid;grid-template-columns:48px 70px minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--bg);border-radius:20px;padding:10px 16px;transition:transform .4s}
+.lbr .rk{font-size:34px;font-weight:700;color:var(--soft);text-align:center}.lbr .nm{font-size:28px;font-weight:700}.lbr .ct{font-size:30px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.lbr .bar{grid-column:3/5;height:14px;border-radius:9px;background:var(--line);overflow:hidden}.lbr .bar b{display:block;height:100%;background:var(--grn);transition:width .6s}
+.lbr .st{grid-column:3/5;color:var(--soft);font-size:17px}
+.lbr .av{width:64px;height:64px}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+@media(max-width:800px){.team{grid-template-columns:minmax(0,1fr)}}
+.team svg.tr{width:100%;max-height:380px}.team .part{transition:opacity .6s,transform .6s}.team .part.off{opacity:.12}
+.bigbar{height:34px;border-radius:20px;background:var(--line);overflow:hidden;margin:10px 0}.bigbar b{display:block;height:100%;background:linear-gradient(90deg,var(--yel),#ff9f1a);transition:width .6s}
+.rev{margin-top:26px}.rev h2{font-size:24px;margin:0 0 8px}
+.topic small{display:block;color:var(--soft);font-size:14px;margin-top:2px}.topic.weak{outline:3px solid var(--red)}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:8px}.pcard{background:var(--bg);border-radius:18px;padding:14px 16px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:20px}.ph span{color:var(--soft);font-size:16px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tchip{border:2px solid var(--c);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:600}
+.wg{margin-top:10px}.wg ul{margin:6px 0 0;padding-left:22px}.wg li{margin:3px 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes glow{to{filter:brightness(1.2)}}
+.spinA,.spinB{transform-box:fill-box;transform-origin:center}.spinA{animation:spin var(--d) linear infinite}.spinB{animation:spin var(--d) linear infinite reverse}
+@media(max-width:600px){.lbr{grid-template-columns:34px 48px minmax(0,1fr) auto}.lbr .av{width:46px;height:46px}.lbr .nm{font-size:20px}.lbr .ct{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path id="lg" fill="#ffcc1a" stroke="#0002" stroke-width="1"/><circle r="5" fill="#2ba6e3"/></svg>SPIKE Quest</div>
+  <div class="meter" id="meter" aria-label="Gear meter"></div>
+  <div class="coins" id="coinbox" aria-label="Coins"><span class="coin"></span><span id="coins">0</span></div>
+  <button class="iconbtn" id="sound" aria-pressed="true">Sound on</button>
+  <div class="teambar" id="teambar" hidden><span>Team robot</span><div class="tb"><b id="tbf" style="width:0"></b></div><span id="tbp">0%</span></div>
+</header>
+<div class="wrap"><main class="stage" id="stage" aria-live="polite"><h1>Loading…</h1></main></div>
+<canvas class="confetti" id="conf" style="background:none;border-radius:0"></canvas>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CODE='SPIKE1';
+const TOP={hub:['The Hub','#1f6fd1'],mot:['Motors & sensors','#e3342f'],prog:['Programming','#8b4fd8'],gear:['Gears','#e08a00']};
+// First answer listed is the right one; answers are shuffled on screen.
+const QS=[
+{t:'hub',q:'How many ports does the SPIKE Prime Hub have for motors and sensors?',a:['6','2','4','8'],e:'The hub has 6 ports, so you can plug in lots of motors and sensors.'},
+{t:'hub',q:'What are the hub\'s ports labelled with?',a:['Letters A to F','Numbers 1 to 6','Colours','Animal names'],e:'The ports are labelled A, B, C, D, E and F.'},
+{t:'hub',q:'How many lights are on the hub\'s light matrix?',a:['25 (5 by 5)','9 (3 by 3)','16 (4 by 4)','100'],e:'The light matrix is 5 lights by 5 lights, so 25 in total.'},
+{t:'hub',q:'How do you turn the hub on?',a:['Press the centre button','Press the left button','Shake it','Plug in a motor'],e:'Press the big centre button to wake the hub up.'},
+{t:'hub',q:'What gives the SPIKE Prime Hub power?',a:['A rechargeable battery','AA batteries only','A solar panel','A wind-up key'],e:'The hub has a rechargeable battery. Charge it with the USB cable.'},
+{t:'hub',q:'Which two ways can the hub connect to the tablet or computer?',a:['Bluetooth or a USB cable','Wi-Fi or radio','Only Bluetooth','A long string'],e:'You can connect with Bluetooth (no wires) or with the USB cable.'},
+{t:'hub',q:'The hub has a built-in gyro sensor. What does it know?',a:['Which way the hub is tilted or turning','What colour the floor is','How far away a wall is','How hot it is'],e:'The gyro sensor knows tilt and turning, so your robot can turn exactly 90 degrees.'},
+{t:'mot',q:'One full turn of a motor is how many degrees?',a:['360','100','90','180'],e:'One full rotation is 360 degrees.'},
+{t:'mot',q:'In the SPIKE app, motor speed is set as a…',a:['Percentage (%)','Number from 0 to 10','Colour','Letter'],e:'Speed is a percentage. 100% is full speed.'},
+{t:'mot',q:'SPIKE motors have a built-in sensor. What does it know?',a:['How far the motor has turned','The colour in front of it','How loud the room is','The time of day'],e:'The motor\'s rotation sensor knows its position in degrees.'},
+{t:'mot',q:'What does the colour sensor do?',a:['Sees colours and how bright the light is','Measures distance','Feels pushes','Plays music'],e:'The colour sensor sees colours and reflected light.'},
+{t:'mot',q:'The distance sensor measures how far away things are in…',a:['cm or inches','kilograms','seconds','degrees'],e:'The distance sensor measures in centimetres or inches.'},
+{t:'mot',q:'The force sensor can tell when it is…',a:['Pressed, released or hard-pressed','Red or blue','Wet or dry','Upside down'],e:'The force sensor feels how hard you press the button.'},
+{t:'mot',q:'Your robot must stop before it bumps into a wall. Which sensor helps most?',a:['Distance sensor','Colour sensor','Force sensor','Light matrix'],e:'The distance sensor sees the wall coming and tells the robot to stop.'},
+{t:'mot',q:'Your robot must follow a black line on the floor. Which sensor do you use?',a:['Colour sensor','Distance sensor','Force sensor','Gyro sensor'],e:'Point the colour sensor at the floor to see the black line.'},
+{t:'prog',q:'Which block starts most SPIKE programs?',a:['When program starts','Forever','Wait 1 seconds','Stop all'],e:'Most programs begin with the yellow "when program starts" block.'},
+{t:'prog',q:'Which block repeats the blocks inside it again and again, without stopping?',a:['Forever','Repeat 10','Wait','If then'],e:'Forever keeps repeating until you stop the program.'},
+{t:'prog',q:'Repeat 4 times: drive forward, then turn 90 degrees. What shape does the robot drive?',a:['A square','A triangle','A circle','A straight line'],e:'4 equal sides and 4 right-angle turns make a square.'},
+{t:'prog',q:'Which block lets the robot make a choice?',a:['If … then','Forever','When program starts','Set speed'],e:'If … then checks something and only runs the blocks when it is true.'},
+{t:'prog',q:'Before using the Move blocks, which block tells the hub where the wheels are plugged in?',a:['Set movement motors','Light up','Start sound','Wait'],e:'Set movement motors (like A and B) tells the hub which ports drive the wheels.'},
+{t:'prog',q:'"Wait until distance is closer than 10 cm" makes the robot…',a:['Wait until something comes close','Drive 10 cm','Wait 10 seconds','Turn 10 degrees'],e:'The robot waits until the distance sensor sees something closer than 10 cm.'},
+{t:'prog',q:'A motor set to speed −50% will…',a:['Spin the other way at half speed','Spin twice as fast','Stop','Spin forward at half speed'],e:'A minus sign makes the motor spin the opposite way.'},
+{t:'prog',q:'Besides word blocks, what else can you use to program SPIKE Prime?',a:['Python','French','Morse code','Emoji'],e:'SPIKE Prime can also be programmed in Python, a real coding language.'},
+{t:'gear',q:'Two gears touch. Which way does the second gear turn?',a:['The opposite way','The same way','It does not turn','Upside down'],e:'Gears that touch turn opposite ways.',pic:'mesh'},
+{t:'gear',q:'A small gear turns a big gear. The big gear turns…',a:['Slower but stronger','Faster','Backwards only','Not at all'],e:'Small to big = slower but stronger.',pic:'sb'},
+{t:'gear',q:'A big gear turns a small gear. The small gear turns…',a:['Faster','Slower','Not at all','Wobbly'],e:'Big to small = faster!',pic:'bs'},
+{t:'gear',q:'A 12-tooth gear on the motor turns a 36-tooth gear. The 36-tooth gear turns…',a:['3 times slower','3 times faster','At the same speed','12 times slower'],e:'36 ÷ 12 = 3, so the big gear turns 3 times slower (and 3 times stronger).'},
+{t:'gear',q:'You put a third gear in between two gears. What does the middle gear do?',a:['Makes the last gear turn the same way as the first','Makes it twice as fast','Stops all the gears','Makes it twice as strong'],e:'The middle (idler) gear flips the direction back, without changing the speed.'},
+{t:'gear',q:'Which gear looks like a screw and turns things very slowly?',a:['Worm gear','Bevel gear','Driver gear','Pulley'],e:'The worm gear looks like a screw. It is slow but very strong.'},
+{t:'gear',q:'Which gear turns the motion around a corner?',a:['Bevel gear','Small gear','Worm gear','Pulley'],e:'Bevel gears turn motion around a corner.'}];
+const COLORS=['#e3342f','#1f6fd1','#26a65b','#e08a00','#8b4fd8','#00a3a3'];
+const SHAPES=['<path d="M17 4 31 29H3z" fill="#fff"/>','<path d="M17 2 31 17 17 32 3 17z" fill="#fff"/>','<circle cx="17" cy="17" r="14" fill="#fff"/>','<rect x="4" y="4" width="26" height="26" rx="3" fill="#fff"/>'];
+const robot=(c,sz=50)=>`<svg class="av" viewBox="0 0 50 50" width="${sz}" height="${sz}" aria-hidden="true"><rect x="22" y="2" width="6" height="8" rx="2" fill="#555"/><circle cx="25" cy="3" r="3" fill="#ffcc1a"/><rect x="7" y="9" width="36" height="28" rx="8" fill="${c}"/><rect x="12" y="14" width="26" height="14" rx="5" fill="#1d2b33"/><circle cx="20" cy="21" r="3" fill="#7df9ff"/><circle cx="30" cy="21" r="3" fill="#7df9ff"/><rect x="10" y="37" width="30" height="5" rx="2" fill="#444"/><circle cx="15" cy="44" r="5" fill="#333"/><circle cx="35" cy="44" r="5" fill="#333"/></svg>`;
+function gearD(n,R){let d='',r=R-R*.18;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=Math.PI/n;const p=[[r,a-s*.5],[R,a-s*.3],[R,a+s*.3],[r,a+s*.5],[r,a+s*1.5]];p.forEach(([rr,aa],j)=>d+=(i||j?'L':'M')+(rr*Math.cos(aa)).toFixed(1)+' '+(rr*Math.sin(aa)).toFixed(1));}return d+'Z';}
+$('#lg').setAttribute('d',gearD(10,18));
+function gearSvg(x,y,n,R,col,cls,dur,label){return `<g transform="translate(${x} ${y})"><g class="${cls}" style="--d:${dur}s"><path d="${gearD(n,R)}" fill="${col}" stroke="#0003" stroke-width="2"/><circle r="${R*.22}" fill="#fff"/><path d="M${-R*.12} 0h${R*.24}M0 ${-R*.12}v${R*.24}" stroke="#555" stroke-width="4"/><circle cx="${R*.55}" cy="0" r="${R*.08}" fill="#fff"/></g><text y="${R+26}" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor">${label}</text></g>`;}
+function pic(k){
+  const defs='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e3342f"/></marker></defs>';
+  if(k==='mesh')return `<svg viewBox="0 0 520 220" role="img" aria-label="Two same size gears turning opposite ways">${defs}${gearSvg(190,95,16,70,'#1f6fd1','spinA',4,'Driver')}${gearSvg(325,95,16,70,'#e08a00','spinB',4,'Follower')}</svg>`;
+  if(k==='sb')return `<svg viewBox="0 0 520 230" role="img" aria-label="Small driver gear turning a big gear">${defs}${gearSvg(150,100,8,42,'#1f6fd1','spinA',1.5,'Small (motor)')}${gearSvg(300,100,24,112,'#e08a00','spinB',4.5,'Big')}</svg>`;
+  return `<svg viewBox="0 0 520 230" role="img" aria-label="Big driver gear turning a small gear">${defs}${gearSvg(175,100,24,112,'#1f6fd1','spinA',4.5,'Big (motor)')}${gearSvg(332,100,8,42,'#e08a00','spinB',1.5,'Small')}</svg>`;
+}
+// ---------- confetti ----------
+function confetti(){const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,c:COLORS[Math.random()*6|0],s:6+Math.random()*6,r:Math.random()*6}));let f=0;
+  const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<80)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)step()}
+// ---------- state ----------
+let store={};try{store=JSON.parse(localStorage.getItem('spikeq1')||'{}')}catch(e){}
+const S={role:'player',name:'',av:store.av??1,coins:0,idx:0,order:[],correct:0,meter:0,game:0,done:{},wrong:[],st:'join',gid:null,mode:'solo',power:null,dbl:false,practice:false};
+const save=()=>{try{localStorage.setItem('spikeq1',JSON.stringify({av:S.av}))}catch(e){}};
+let room=null,tts=null,soundOn=true,AC=null,roomTried=false;
+const need=()=>Math.min(6,3+S.game);
+const POWERS={half:{n:'50/50',d:'Takes away 2 wrong answers',c:'#8b4fd8'},dbl:{n:'Double coins',d:'Your next right answer is worth 200',c:'#e08a00'},boost:{n:'Gear boost',d:'Adds a gear to your meter',c:'#26a65b'}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function beep(f,d=.12,type='sine',v=.15,when=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+when;g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={good:()=>{beep(660);beep(880,.15,'sine',.15,.1);beep(1320,.2,'sine',.12,.2)},bad:()=>{beep(300,.2,'triangle');beep(220,.25,'triangle',.15,.15)},coin:()=>beep(1200,.06,'square',.05),bump:()=>beep(120,.15,'sawtooth',.08)};
+function speak(t){if(!soundOn)return;if(tts){tts.speak(t,{voice:'airy',rate:.9}).catch(()=>{});return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{tts?tts.stop():speechSynthesis.cancel()}catch(e){}}
+$('#sound').onclick=()=>{soundOn=!soundOn;$('#sound').textContent=soundOn?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',soundOn);if(!soundOn)stopSpeak()};
+function hud(){
+  const isHost=S.role==='host';$('#meter').hidden=isHost;$('#coinbox').hidden=isHost;
+  $('#coins').textContent=S.coins;const n=need();
+  $('#meter').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<S.meter?'on':''}"><svg viewBox="-20 -20 40 40"><path d="${gearD(8,17)}" fill="${i<S.meter?'#8a5a00':'#fff8'}"/></svg></i>`).join('');
+  teamBar();
+}
+function pres(){if(!room)return;const p=S.role==='host'?{role:'host',ph:H.ph,mode:H.mode,gid:H.gid}:{role:'player',n:S.name,av:S.av,c:S.coins,q:Object.keys(S.done).length,k:S.correct,st:S.st,gid:S.gid,w:S.wrong.slice(0,30),tp:topicStats()};room.presence(p).catch(()=>{})}
+function topicStats(){const by={};for(const k in TOP)by[k]=[0,0];for(const i in S.done){const t=QS[i].t;by[t][1]++;if(S.done[i])by[t][0]++}return by}
+// ---------- room helpers ----------
+function others(){if(!room)return[];return room.peers().filter(p=>p.kind==='viewer'&&!p.sameTab)}
+function hostP(){let h=null;for(const p of others()){const x=p.presence||{};if(x.role==='host'&&(!h||(+x.gid||0)>(+h.gid||0)))h=x}return h}
+function cleanPlayer(x){return{n:String(x.n||'').replace(/\s+/g,' ').trim().slice(0,16)||'Player',av:Math.abs(x.av|0)%6,c:Math.max(0,x.c|0),q:Math.min(30,Math.max(0,x.q|0)),k:Math.min(30,Math.max(0,x.k|0)),st:String(x.st||''),gid:x.gid??null,w:Array.isArray(x.w)?x.w.filter(i=>Number.isInteger(i)&&i>=0&&i<QS.length).slice(0,30):[],tp:Object.fromEntries(Object.keys(TOP).map(k=>{const a=x.tp&&Array.isArray(x.tp[k])?x.tp[k]:[0,0];const n=Math.min(30,Math.max(0,a[1]|0));return[k,[Math.min(n,Math.max(0,a[0]|0)),n]]}))}}
+function playersAll(){return others().map(p=>p.presence||{}).filter(x=>x.role==='player'&&x.n).map(cleanPlayer)}
+function teamStats(gid){const L=playersAll().filter(p=>p.gid===gid);if(S.role==='player'&&S.gid===gid&&!L.some(p=>p.n===S.name))L.push({n:S.name,c:S.coins});const tot=L.reduce((a,p)=>a+p.c,0),goal=Math.max(1,L.length)*2000;return{tot,goal,pct:Math.min(100,Math.round(tot/goal*100)),L}}
+function teamBar(){const tb=$('#teambar');const on=S.role==='player'&&S.mode==='team'&&['quiz','game','done'].includes(S.st)&&!S.practice;tb.hidden=!on;if(!on)return;const t=teamStats(S.gid);$('#tbf').style.width=t.pct+'%';$('#tbp').textContent=t.pct+'%'}
+// ---------- player screens ----------
+const stage=$('#stage');
+function joinScreen(msg){
+  S.st='join';S.role='player';document.body.classList.remove('host');hud();
+  stage.innerHTML=`<div class="center"><h1>Join the game</h1><p class="lead">Type the code from the big screen.</p>
+  <input class="codein" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="Game code">
+  <div class="err" id="err">${esc(msg||'')}</div><button class="big" id="go">Join</button></div>`;
+  const go=()=>{const v=$('#code').value.replace(/\s/g,'').toUpperCase();if(v===CODE){beep(880);nameScreen()}else{sfx.bad();$('#err').textContent='Hmm, that code is not right. Try again!';$('#code').select()}};
+  $('#go').onclick=go;$('#code').onkeydown=e=>{if(e.key==='Enter')go()};pres();
+}
+function nameScreen(){
+  S.st='name';
+  stage.innerHTML=`<div class="center"><h1>What's your name?</h1><p class="lead">Type your name, then tap Next.</p><input class="codein" id="nm" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Your name" style="letter-spacing:1px;text-transform:none;font-size:34px" value="${esc(S.name)}"><div class="err" id="err"></div><button class="big" id="go">Next</button> <button class="ghost" id="bk">Back</button></div>`;
+  const go=()=>{const v=$('#nm').value.replace(/\s+/g,' ').trim().slice(0,16);if(!v){$('#err').textContent='Type your name first!';return}
+    const taken=playersAll().filter(p=>p.st!=='join').map(p=>p.n.toLowerCase());if(taken.includes(v.toLowerCase())){sfx.bad();$('#err').textContent='Someone is already using that name. Add a letter!';return}
+    S.name=v;beep(880);robotScreen()};
+  $('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};$('#nm').focus();$('#bk').onclick=()=>joinScreen();pres();
+}
+function robotScreen(){
+  S.st='robot';stage.innerHTML=`<h1>Hi ${esc(S.name)}! Pick your robot.</h1><div class="avs">${COLORS.map((c,i)=>`<button data-a="${i}" class="${S.av===i?'sel':''}" aria-label="Robot ${i+1}">${robot(c,84)}</button>`).join('')}</div><button class="big" id="go">I'm ready!</button> <button class="ghost" id="bk">Back</button>`;
+  stage.querySelectorAll('.avs button').forEach(b=>b.onclick=()=>{S.av=+b.dataset.a;beep(700);stage.querySelectorAll('.avs button').forEach(x=>x.classList.toggle('sel',x===b))});
+  $('#go').onclick=()=>{save();waitScreen()};$('#bk').onclick=nameScreen;pres();
+}
+function waitScreen(){S.st='wait';S.gid=null;pres();waitRender();onRoom()}
+function waitRender(){
+  if(S.st!=='wait')return;
+  if(!$('#wchips'))stage.innerHTML=`<div class="center"><div class="bob">${robot(COLORS[S.av],140)}</div><h1>You're in, ${esc(S.name)}!</h1><p class="lead" id="wmsg"></p><div class="chips" id="wchips"></div><div id="wsolo"></div></div>`;
+  const L=playersAll().filter(p=>['wait','count','quiz','game'].includes(p.st));L.unshift({n:S.name,av:S.av});
+  $('#wmsg').textContent=room?(hostP()?'Look at the big screen. The game starts when your teacher presses Start.':'Waiting for your teacher to open the game…'):roomTried?'This tablet can\'t reach the live game. Ask your teacher to sign in, or play by yourself.':'Connecting…';
+  $('#wchips').innerHTML=L.map(p=>`<div class="chip">${robot(COLORS[p.av%6],40)}${esc(p.n)}</div>`).join('');
+  const ws=$('#wsolo');if(!room&&roomTried&&!ws.firstChild){ws.innerHTML='<button class="big blue" id="solo">Play by myself</button>';$('#solo').onclick=()=>{S.mode='solo';S.gid='solo';countdown()}}
+}
+let cdTimer=0;
+function countdown(){S.st='count';pres();let n=3;clearTimeout(cdTimer);const tick=()=>{if(S.st!=='count')return;if(n===0){startQuiz();return}stage.innerHTML=`<div class="center" style="padding-top:60px"><p class="lead">Get ready, ${esc(S.name)}!</p><div class="count">${n}</div></div>`;beep(500+n*100);n--;cdTimer=setTimeout(tick,900)};tick()}
+function startQuiz(list){
+  S.practice=!!list;S.order=list||shuffle(QS.map((_,i)=>i));S.idx=0;
+  if(!list){S.coins=0;S.correct=0;S.done={};S.wrong=[];S.meter=0;S.game=0;S.power=null;S.dbl=false}
+  S.st='quiz';hud();pres();question();
+}
+function question(){
+  if(S.idx>=S.order.length)return finish();
+  S.st='quiz';pres();hud();
+  const qi=S.order[S.idx],q=QS[qi],tp=TOP[q.t],opts=shuffle(q.a.map((t,i)=>({t,ok:i===0})));
+  stage.innerHTML=`<div class="qtop"><span class="tag" style="background:${tp[1]}">${tp[0]}</span><span class="qnum">Question ${S.idx+1} of ${S.order.length}${S.practice?' (practice)':''}</span>
+  ${S.dbl?'<span class="powon">Double coins ready!</span>':''}${S.power?`<button class="pow" id="pw">${powIcon()}Use ${POWERS[S.power].n}</button>`:''}<button class="say" id="say">Read it to me</button></div>
+  <div class="qtext">${esc(q.q)}</div>${q.pic?`<div class="pic">${pic(q.pic)}</div>`:''}
+  <div class="answers">${opts.map((o,i)=>`<button class="ans a${i}" data-i="${i}"><svg viewBox="0 0 34 34">${SHAPES[i]}</svg><span>${esc(o.t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+  const read=()=>speak(q.q+' Is it: '+opts.map(o=>o.t).join('? Or ')+'?');
+  $('#say').onclick=read;read();
+  let answered=false;
+  const pw=$('#pw');if(pw)pw.onclick=()=>{if(answered)return;const k=S.power;S.power=null;beep(990);beep(1320,.2,'sine',.12,.1);
+    if(k==='half'){let n=0;stage.querySelectorAll('.ans').forEach((b,i)=>{if(!opts[i].ok&&n<2&&!opts[i].gone){opts[i].gone=1;n++;b.classList.add('gone');b.disabled=true}})}
+    if(k==='dbl')S.dbl=true;if(k==='boost'){S.meter++;hud()}
+    pw.outerHTML=k==='dbl'?'<span class="powon">Double coins ready!</span>':`<span class="powon">${POWERS[k].n} used!</span>`};
+  stage.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+    if(answered||b.disabled)return;answered=true;stopSpeak();const o=opts[b.dataset.i];
+    stage.querySelectorAll('.ans').forEach((x,i)=>{x.classList.add(opts[i].ok?'right':'dim');x.disabled=true});
+    if(!S.practice)S.done[qi]=o.ok;
+    const fb=$('#fb');let found='';
+    let pts=0;if(o.ok){pts=S.dbl?200:100;S.dbl=false;if(!S.practice)S.correct++;S.coins+=pts;S.meter++;sfx.good();confetti();
+      if(!S.power&&!S.practice&&S.idx>=3&&Math.random()<0.08){S.power=shuffle(Object.keys(POWERS))[0];found=`<span class="found">${powIcon()} You found a power-up: ${POWERS[S.power].n}! ${POWERS[S.power].d}.</span>`;setTimeout(()=>{beep(1500,.1);beep(1800,.15,'sine',.1,.1)},500)}}
+    else{if(!S.practice)S.wrong.push(qi);sfx.bad()}
+    const unlock=S.meter>=need()&&!S.practice;
+    fb.className='fb '+(o.ok?'good':'bad');
+    fb.innerHTML=(o.ok?`<b>Yes! +${pts}</b>`:`<b>Not quite!</b>`)+`<span>${esc(q.e)}</span><button class="big" id="nx">${unlock?'Play minigame!':'Next'}</button>${found}`;
+    speak((o.ok?'Yes! ':'Not quite. ')+q.e+(found?' You found a power up!':''));
+    hud();pres();S.idx++;
+    $('#nx').onclick=()=>{stopSpeak();if(unlock){S.meter=0;hud();minigame()}else question()};
+  });
+}
+function powIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffe14d" stroke="#0003"/></svg>'}
+// ---------- minigames ----------
+const GAMES=[{n:'Gear Catcher',h:'Put your finger on the screen and slide your robot to catch falling gears. Dodge the flat batteries!'},{n:'Rover Dash',h:'Tap the screen to jump over rocks and grab the gears.'},{n:'Bolt Tap',h:'Tap the bolts before they disappear. Gold bolts are worth more!'}];
+function minigame(){
+  S.st='game';pres();const G=GAMES[S.game%3],kind=S.game%3;S.game++;
+  stage.innerHTML=`<div class="center"><h1>Minigame: ${G.n}</h1><p class="lead">${G.h}</p><button class="big" id="play">Start!</button></div>`;
+  speak(G.n+'! '+G.h);$('#play').onclick=()=>{stopSpeak();runGame(kind)};$('#play').focus();
+}
+function runGame(kind){
+  stage.innerHTML=`<div class="gamehud"><span id="gname">${GAMES[kind].n}</span><span><span class="coin" style="display:inline-block;vertical-align:-6px"></span> +<span id="gc">0</span></span></div><div class="timer"><b id="tb" style="width:100%"></b></div><canvas id="cv" width="640" height="360"></canvas>`;
+  const cv=$('#cv'),x=cv.getContext('2d'),W=640,H=360,DUR=20,col=COLORS[S.av%6];let t0=performance.now(),last=t0,got=0,over=false,keys={},px=W/2;
+  const robo=(cx,cy,s=1,hurt=0)=>{x.save();x.translate(cx,cy);x.scale(s,s);if(hurt)x.rotate(Math.sin(hurt*30)*.25);x.fillStyle='#555';x.fillRect(-3,-40,6,10);x.fillStyle='#ffcc1a';x.beginPath();x.arc(0,-42,5,0,7);x.fill();x.fillStyle=col;rr(-30,-32,60,44,12);x.fillStyle='#1d2b33';rr(-22,-24,44,22,7);x.fillStyle='#7df9ff';x.beginPath();x.arc(-9,-13,4,0,7);x.arc(9,-13,4,0,7);x.fill();x.fillStyle='#333';x.beginPath();x.arc(-18,18,9,0,7);x.arc(18,18,9,0,7);x.fill();x.restore()};
+  function rr(a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h);x.fill()}
+  const gearDraw=(gx,gy,R,rot,c='#ffcc1a')=>{x.save();x.translate(gx,gy);x.rotate(rot);x.fillStyle=c;x.fill(new Path2D(gearD(8,R)));x.fillStyle='#fff';x.beginPath();x.arc(0,0,R*.3,0,7);x.fill();x.restore()};
+  const add=n=>{got+=n;S.coins+=n;$('#gc').textContent=got;hud();pres();sfx.coin()};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+  let items=[],spawn=0,hurt=0,ry=0,vy=0,speed=260,dist=0;
+  let tx=W/2;if(kind===0){cv.onpointerdown=e=>{tx=pt(e)[0];try{cv.setPointerCapture(e.pointerId)}catch(_){}};cv.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure)tx=pt(e)[0]}}
+  if(kind===1){cv.onpointerdown=()=>{if(ry>=0){vy=-640;beep(600,.08)}}}
+  if(kind===2){cv.onpointerdown=e=>{const[a,b]=pt(e);for(const it of items)if(!it.hit&&Math.hypot(it.x-a,it.y-b)<58){it.hit=1;add(it.g?30:10);break}}}
+  const kd=e=>{keys[e.key]=1;if(kind===1&&(e.key===' '||e.key==='ArrowUp')&&ry>=0){vy=-640;beep(600,.08);e.preventDefault()}},ku=e=>{keys[e.key]=0};
+  addEventListener('keydown',kd);addEventListener('keyup',ku);
+  function frame(now){
+    if(over||!cv.isConnected){removeEventListener('keydown',kd);removeEventListener('keyup',ku);return}
+    const dt=Math.min(.05,(now-last)/1000);last=now;const el=(now-t0)/1000,left=Math.max(0,DUR-el);$('#tb').style.width=left/DUR*100+'%';
+    hurt=Math.max(0,hurt-dt);
+    if(kind===0){
+      if(keys.ArrowLeft)tx=px-60;if(keys.ArrowRight)tx=px+60;px+=Math.max(-600*dt,Math.min(600*dt,tx-px));px=Math.max(36,Math.min(W-36,px));
+      spawn-=dt;if(spawn<=0){spawn=.45+Math.random()*.35;items.push({x:30+Math.random()*(W-60),y:-20,v:150+Math.random()*120+el*6,bad:Math.random()<.18,r:Math.random()*6})}
+      x.fillStyle='#bfe6ff';x.fillRect(0,0,W,H);x.fillStyle='#8cc63f';x.fillRect(0,H-40,W,40);
+      items.forEach(it=>{it.y+=it.v*dt;it.r+=dt*3;if(!it.hit&&it.y>H-110&&it.y<H-50&&Math.abs(it.x-px)<54){it.hit=1;if(it.bad){hurt=.8;sfx.bump()}else add(10)}
+        if(it.hit)return;if(it.bad){x.fillStyle='#666';rr(it.x-12,it.y-20,24,40,5);x.fillStyle='#e3342f';x.fillRect(it.x-12,it.y+8,24,12);x.fillStyle='#999';x.fillRect(it.x-5,it.y-25,10,6)}else gearDraw(it.x,it.y,24,it.r)});
+      items=items.filter(it=>!it.hit&&it.y<H+30);robo(px,H-62,1,hurt);
+    }else if(kind===1){
+      vy+=1700*dt;ry=Math.min(0,ry+vy*dt);if(ry>=0)vy=0;const sp=hurt>0?140:speed+el*6;dist+=sp*dt;
+      spawn-=dt;if(spawn<=0){spawn=1+Math.random()*.9;items.push({x:W+30,rock:true});if(Math.random()<.8)items.push({x:W+120+Math.random()*80,y:H-140-Math.random()*90,r:0})}
+      x.fillStyle='#bfe6ff';x.fillRect(0,0,W,H);x.fillStyle='#fff';[[(-dist*.2)%800+800,60],[(-dist*.2+400)%800+800,100]].forEach(([cx,cy])=>{cx=cx%800-80;x.beginPath();x.arc(cx,cy,24,0,7);x.arc(cx+28,cy-8,30,0,7);x.arc(cx+58,cy,22,0,7);x.fill()});
+      x.fillStyle='#d9a066';x.fillRect(0,H-50,W,50);x.fillStyle='#8cc63f';x.fillRect(0,H-56,W,10);
+      const by=H-82+ry;
+      items.forEach(it=>{it.x-=sp*dt;if(it.rock){x.fillStyle='#7a7a8a';x.beginPath();x.moveTo(it.x-24,H-56);x.lineTo(it.x-10,H-92);x.lineTo(it.x+14,H-86);x.lineTo(it.x+26,H-56);x.fill();if(!it.hit&&Math.abs(it.x-110)<38&&by>H-120){it.hit=1;hurt=.7;sfx.bump()}}
+        else if(!it.hit){it.r+=dt*4;gearDraw(it.x,it.y,16,it.r);if(Math.abs(it.x-110)<40&&Math.abs(it.y-(by-10))<50){it.hit=1;add(10)}}});
+      items=items.filter(it=>it.x>-50&&!(it.hit&&!it.rock));robo(110,by,1,hurt);
+    }else{
+      spawn-=dt;if(spawn<=0&&items.filter(i=>!i.hit).length<3){spawn=.35+Math.random()*.3;const c=Math.random()*9|0;items.push({x:107+(c%3)*213,y:66+(c/3|0)*114,life:1.1-el*.015,g:Math.random()<.15,a:0})}
+      x.fillStyle='#8cc63f';x.fillRect(0,0,W,H);
+      for(let i=0;i<9;i++){const cx=107+(i%3)*213,cy=66+(i/3|0)*114;x.fillStyle='#6ea52c';x.beginPath();x.ellipse(cx,cy+18,70,26,0,0,7);x.fill();x.fillStyle='#4d7d1d';x.beginPath();x.ellipse(cx,cy+18,40,12,0,0,7);x.fill()}
+      items.forEach(it=>{it.a+=dt;if(it.hit){it.life=-1;return}const k=Math.min(1,it.a*6);x.save();x.translate(it.x,it.y+18-26*k);x.fillStyle=it.g?'#ffcc1a':'#c9d1d9';x.beginPath();for(let j=0;j<6;j++){const a=j/6*Math.PI*2;x.lineTo(Math.cos(a)*26,Math.sin(a)*26*.8)}x.fill();x.fillStyle=it.g?'#b88a00':'#8a96a3';x.beginPath();x.arc(0,0,10,0,7);x.fill();x.fillRect(-6,10,12,26);x.restore()});
+      items=items.filter(it=>it.a<it.life);
+    }
+    if(left<=0){over=true;return endGame(got)}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function endGame(got){
+  pres();confetti();sfx.good();stage.innerHTML=`<div class="center"><h1>Great job!</h1><p class="lead">You got <b>${got}</b> bonus coins.</p><p class="lead">Next minigame after <b>${need()}</b> right answers.</p><button class="big" id="bk">Back to questions</button></div>`;
+  speak('Great job! You got '+got+' bonus coins.');$('#bk').onclick=()=>{stopSpeak();question()};
+}
+// ---------- finish ----------
+function finish(forced){
+  clearTimeout(cdTimer);stopSpeak();S.st='done';pres();hud();confetti();sfx.good();
+  const by={};for(const k in TOP)by[k]=[0,0];for(const i in S.done){const t=QS[i].t;by[t][1]++;if(S.done[i])by[t][0]++}
+  const n=Object.keys(S.done).length,stars=S.correct>=26?3:S.correct>=18?2:1,solo=S.gid==='solo';
+  stage.innerHTML=`<h1>${forced?'Time\'s up':'You finished'}, ${esc(S.name)}!</h1><p class="lead">${'★'.repeat(stars)}${'☆'.repeat(3-stars)} · ${S.correct} of ${n} right · ${S.coins} coins</p>
+  <div id="res"></div>
+  <p style="font-weight:600;margin:0">How you did</p><div class="topics">${Object.keys(TOP).map(k=>`<div class="topic" style="border-left:6px solid ${TOP[k][1]}"><b>${by[k][0]}/${by[k][1]}</b>${TOP[k][0]}</div>`).join('')}</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">${S.wrong.length?`<button class="big blue" id="pr">Practise my ${S.wrong.length} tricky ones</button>`:''}${solo?'<button class="big" id="again">Play again</button>':'<span class="lead" style="margin:0">Look at the big screen!</span>'}</div>`;
+  speak((forced?'Time is up! ':'You finished! ')+'You got '+S.correct+' right.');resRender();
+  const ag=$('#again');if(ag)ag.onclick=countdown;
+  const pr=$('#pr');if(pr)pr.onclick=()=>startQuiz(shuffle(S.wrong));
+}
+function resRender(){const el=$('#res');if(!el||S.st!=='done')return;
+  if(S.mode==='team'){const t=teamStats(S.gid);el.innerHTML=`<div class="topic" style="margin:8px 0 20px"><b>Team robot: ${t.pct}% built</b>Your team has ${t.tot} coins together. You added ${S.coins}!</div>`;return}
+  const L=playersAll().filter(p=>p.gid===S.gid&&p.n!==S.name);L.push({n:S.name,av:S.av,c:S.coins,st:'done'});el.innerHTML=podium(L)}
+function podium(L){L=L.slice().sort((a,b)=>b.c-a.c).slice(0,5);const Hs=[160,120,90,70,60];
+  return `<div class="podium">${L.map((p,i)=>`<div class="pod" style="order:${[2,1,3,4,5][i]}">${robot(COLORS[p.av%6],70)}<div class="pn">${esc(p.n)}</div><div>${p.c} coins${p.st==='done'?'':' · still playing'}</div><div class="blk" style="height:${Hs[i]}px;background:${['#e08a00','#1f6fd1','#26a65b','#8b4fd8','#00a3a3'][i]}">${i+1}</div></div>`).join('')}</div>`}
+// ---------- room events ----------
+function onRoom(){
+  if(S.role==='host'){hostUpdate();return}
+  const h=hostP();
+  if(S.st==='wait'){if(h&&h.ph==='play'&&h.gid){S.gid=h.gid;S.mode=h.mode==='team'?'team':'solo';countdown();return}waitRender()}
+  if(['quiz','game','count'].includes(S.st)&&!S.practice&&h&&h.ph==='end'&&h.gid===S.gid)finish(true);
+  if(S.st==='done'&&h&&S.gid!=='solo'&&h.gid!==S.gid)waitScreen();
+  teamBar();resRender();
+}
+// ---------- host ----------
+const H={ph:'lobby',mode:'solo',gid:null};
+function teamRobot(){return `<svg class="tr" viewBox="0 0 300 300" role="img" aria-label="Team robot being built">
+<g class="part" id="tp5"><rect x="144" y="20" width="12" height="40" rx="4" fill="#555"/><circle cx="150" cy="20" r="14" fill="#ffcc1a"/></g>
+<g class="part" id="tp4"><rect x="30" y="120" width="40" height="18" rx="9" fill="#888"/><rect x="230" y="120" width="40" height="18" rx="9" fill="#888"/><path d="${gearD(8,22)}" transform="translate(30 129)" fill="#e08a00"/><path d="${gearD(8,22)}" transform="translate(270 129)" fill="#e08a00"/></g>
+<g class="part" id="tp2"><rect x="70" y="60" width="160" height="140" rx="30" fill="#a7dcf7"/></g>
+<g class="part" id="tp3"><rect x="92" y="84" width="116" height="66" rx="18" fill="#1d2b33"/><circle cx="125" cy="117" r="13" fill="#7df9ff"/><circle cx="175" cy="117" r="13" fill="#7df9ff"/><rect x="120" y="165" width="60" height="14" rx="7" fill="#ffcc1a"/></g>
+<g class="part" id="tp1"><rect x="60" y="200" width="180" height="22" rx="8" fill="#444"/><circle cx="95" cy="250" r="34" fill="#333"/><circle cx="95" cy="250" r="12" fill="#999"/><circle cx="205" cy="250" r="34" fill="#333"/><circle cx="205" cy="250" r="12" fill="#999"/></g></svg>`}
+function hostScreen(){
+  S.role='host';S.st='host';document.body.classList.add('host');hud();H.ph='lobby';H.gid=null;pres();hostRender();
+}
+function hostRender(){
+  if(!room){stage.innerHTML=`<h1>Teacher screen</h1><p class="lead">${roomTried?'This page can\'t connect to the live game. Open the game\'s claude.ai link in its own browser tab (not the side panel), signed in to claude.ai, then try again.':'Connecting…'}</p>${roomTried?'<button class="big blue" id="rt">Try again</button> ':''}<button class="ghost" id="bk">Back to player screen</button>`;const rt=$('#rt');if(rt)rt.onclick=()=>location.reload();$('#bk').onclick=()=>joinScreen();return}
+  if(H.ph==='lobby'){
+    stage.innerHTML=`<div class="hcode"><div><h1>Join SPIKE Quest!</h1><p class="lead">1. Open the game link on your tablet.<br>2. Type this code:</p><div class="codebox"><div class="c">${CODE}</div></div></div>
+    <div><p style="font-weight:600;margin:0 0 8px">Game mode</p><div class="seg" id="mode"><button data-m="solo">Everyone for themselves</button><button data-m="team">Team mode</button></div>
+    <p class="note" id="mdesc"></p><p style="font-weight:600;margin:18px 0 0" id="pcount">Players</p><div class="chips" id="hp" style="justify-content:flex-start"></div>
+    <button class="big" id="start">Start game</button></div></div>`;
+    const setMode=()=>{stage.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('sel',b.dataset.m===H.mode));$('#mdesc').textContent=H.mode==='team'?'Everyone\'s coins build one big team robot together.':'Each player collects coins. Biggest pile wins.';pres()};
+    stage.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{H.mode=b.dataset.m;setMode()});setMode();
+    $('#start').onclick=()=>{H.gid=Date.now();H.ph='play';pres();beep(880);hostRender()};
+  }else if(H.ph==='play'){
+    stage.innerHTML=`<div class="hbar"><h1 style="margin:0">${H.mode==='team'?'Build the team robot!':'Leaderboard'}</h1><span class="sp"></span><span class="lead" style="margin:0">Code <b>${CODE}</b></span><button class="big red" id="end">End game</button></div>
+    ${H.mode==='team'?`<div class="team"><div>${teamRobot()}</div><div><div class="qtext" id="tpct">0% built</div><div class="bigbar"><b id="tbig" style="width:0"></b></div><p class="lead" id="ttot"></p><div class="lb" id="lb"></div></div></div>`:'<div class="lb" id="lb"></div>'}
+    <div class="rev"><h2>Tricky questions so far</h2><div id="rv"></div></div>`;
+    $('#end').onclick=()=>{H.ph='end';pres();hostRender()};
+  }else{
+    stage.innerHTML=`<div class="hbar"><h1 style="margin:0">${H.mode==='team'?'Team results':'Winners!'}</h1><span class="sp"></span><button class="big" id="new">New game</button></div><div id="hres"></div><div class="rev"><h2>What to practise</h2><div id="rv"></div></div>`;
+    $('#new').onclick=()=>{H.ph='lobby';H.gid=null;pres();hostRender()};confetti();sfx.good();
+  }
+  hostUpdate();
+}
+function hostUpdate(){
+  if(!room)return;const all=playersAll();
+  if(H.ph==='lobby'){const L=all.filter(p=>['name','robot','wait'].includes(p.st));const hp=$('#hp');if(!hp)return;
+    hp.innerHTML=L.length?L.map(p=>`<div class="chip">${robot(COLORS[p.av],40)}${esc(p.n)}${p.st==='wait'?'':' <span class="note" style="margin:0">picking…</span>'}</div>`).join(''):'<span class="note">Nobody yet. Waiting for players…</span>';
+    $('#pcount').textContent=`Players (${L.filter(p=>p.st==='wait').length} ready)`;return}
+  const L=all.filter(p=>p.gid===H.gid).sort((a,b)=>b.c-a.c);
+  if(H.ph==='play'){
+    const top=Math.max(1,...L.map(p=>p.c)),stx={quiz:'Answering questions',game:'Playing a minigame',done:'Finished!',count:'Starting…'};
+    const lb=$('#lb');if(lb)lb.innerHTML=L.length?L.map((p,i)=>`<div class="lbr">${H.mode==='team'?'<span></span>':`<span class="rk">${i+1}</span>`}${robot(COLORS[p.av],64)}<span class="nm">${esc(p.n)}</span><span class="ct"><span class="coin"></span>${p.c}</span><div class="bar"><b style="width:${H.mode==='team'?p.q/QS.length*100:p.c/top*100}%"></b></div><span class="st">${stx[p.st]||''} · question ${p.q}/${QS.length} · ${p.k} right</span></div>`).join(''):'<p class="lead">Waiting for players to join…</p>';
+    if(H.mode==='team'){const tot=L.reduce((a,p)=>a+p.c,0),goal=Math.max(1,L.length)*2000,pct=Math.min(100,Math.round(tot/goal*100));
+      $('#tpct').textContent=pct>=100?'Robot built!':pct+'% built';$('#tbig').style.width=pct+'%';$('#ttot').textContent=`${tot} of ${goal} coins`;
+      [15,35,55,75,95].forEach((th,i)=>{const g=$('#tp'+(i+1));if(g)g.classList.toggle('off',pct<th)})}
+    if(L.length&&L.every(p=>p.st==='done')){H.ph='end';pres();hostRender();return}
+  }else{const hr=$('#hres');if(hr){if(H.mode==='team'){const tot=L.reduce((a,p)=>a+p.c,0),goal=Math.max(1,L.length)*2000,pct=Math.min(100,Math.round(tot/goal*100));
+      hr.innerHTML=`<div class="team"><div>${teamRobot()}</div><div><div class="qtext">${pct>=100?'You built the robot together!':'The team built '+pct+'% of the robot!'}</div><p class="lead">${tot} coins together</p></div></div>`;[15,35,55,75,95].forEach((th,i)=>{const g=$('#tp'+(i+1));if(g)g.classList.toggle('off',pct<th)})}
+    else hr.innerHTML=podium(L)}}
+  const rv=$('#rv');if(rv)rv.innerHTML=review(L);
+}
+// ---------- review: wrong answers grouped by topic ----------
+function review(L){
+  if(!L.length)return '';const keys=Object.keys(TOP),pct=a=>a[1]?Math.round(a[0]/a[1]*100):null;
+  const cls={};keys.forEach(k=>cls[k]=[0,0]);L.forEach(p=>keys.forEach(k=>{cls[k][0]+=p.tp[k][0];cls[k][1]+=p.tp[k][1]}));
+  const order=keys.slice().sort((a,b)=>(pct(cls[a])??101)-(pct(cls[b])??101));
+  const weak=order.find(k=>cls[k][1]&&cls[k][0]<cls[k][1]);
+  const top=`<p class="note" style="margin:0">Whole class, weakest topic first</p><div class="topics" style="margin-top:8px">${order.map(k=>{const p=pct(cls[k]);return `<div class="topic${k===weak?' weak':''}" style="border-left:6px solid ${TOP[k][1]}"><b>${p==null?'–':p+'%'}</b>${TOP[k][0]}<small>${cls[k][1]-cls[k][0]} wrong of ${cls[k][1]}${k===weak?' · practise this most':''}</small></div>`}).join('')}</div>`;
+  const cards=L.map(p=>{
+    const g=keys.map(k=>[k,p.w.filter(i=>QS[i].t===k)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+    return `<div class="pcard"><div class="ph"><b>${esc(p.n)}</b><span>${p.k} / ${p.q} right</span></div>
+    <div class="tchips">${keys.map(k=>`<span class="tchip" style="--c:${TOP[k][1]}">${TOP[k][0]} ${p.tp[k][1]?p.tp[k][0]+'/'+p.tp[k][1]:'–'}</span>`).join('')}</div>
+    ${g.length?g.map(([k,qs])=>`<div class="wg"><span class="tag" style="background:${TOP[k][1]}">${TOP[k][0]} · ${qs.length} wrong</span><ul>${qs.map(i=>`<li>${esc(QS[i].q)}</li>`).join('')}</ul></div>`).join(''):'<p class="note" style="margin:6px 0 0">Nothing wrong yet</p>'}</div>`}).join('');
+  return top+`<div class="pl">${cards}</div>`;
+}
+// ---------- boot ----------
+let lp=0;$('#logo').addEventListener('pointerdown',()=>{lp=setTimeout(()=>{if(S.role!=='host'&&['join','name','robot','wait'].includes(S.st))askTeacher()},1500)});['pointerup','pointerleave'].forEach(e=>$('#logo').addEventListener(e,()=>clearTimeout(lp)));
+function askTeacher(){stage.innerHTML=`<div class="center"><h1>Teacher screen?</h1><p class="lead">This screen shows the join code and the live leaderboard.</p><button class="big" id="yes">Open teacher screen</button> <button class="ghost" id="no">No, go back</button></div>`;$('#yes').onclick=hostScreen;$('#no').onclick=()=>joinScreen()}
+hud();
+if(location.hash==='#host')hostScreen();else joinScreen();
+if(window.claude&&claude.use){
+  claude.use('room').then(r=>{roomTried=true;if(r){room=r;r.onPeers(onRoom,()=>{room=null;onRoom();if(S.role==='host')hostRender();waitRender()});pres()}if(S.role==='host')hostRender();else waitRender();onRoom()}).catch(()=>{roomTried=true;waitRender()});
+  claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{});
+  setTimeout(()=>{if(!roomTried){roomTried=true;if(S.role==='host')hostRender();else waitRender()}},12000);
+}else roomTried=true;
+}
+</script>
+</body>
+</html>
