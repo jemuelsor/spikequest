@@ -2,6 +2,27 @@
 
 All notable changes to Quest (SPIKE Quest) are listed here, newest first.
 
+## v2.3.0 — 11 December 2026
+
+### New
+- **Question pictures:** 46 new diagrams, so 49 of the 87 questions now have one: the hub (smiley face, centre light, Bluetooth button, shaking, tilting), colour/distance/force sensors, motors, turn dials, word-block stacks, gear pairs and trains, worm and bevel gears, axle, pulleys, wheels, and top-down wheel diagrams. The diagrams never show the answer. For example, the light-matrix counting question has no picture.
+- **Skill challenge reward:** reaching the 150-coin cap gives a **skill star** (shown on the teacher leaderboard and results) plus a **free hint** for the next question. On Hard it gives a **streak shield** instead (the next wrong answer keeps your streak).
+- **Hint tip:** a one-time tip explains the hint the first time each student sees it.
+
+### Changed
+- **Hint button** shows its cost (for example "−25", or "FREE"), and gently pulses after 12 seconds on a question.
+- **Removed answers crack:** a crack line, greyed tile and crack sound, for both the hint and the 50/50 power-up.
+- **Wrong-answer wait:** Next shows a countdown ring. The first early tap gives a warning, and each tap after that adds 1 second (max +5 s).
+- **Block Builder:** 1–2 decoy blocks per program. A wrong tap freezes the blocks for 1 second, and the cost grows (−5, −10, −15) for wrong taps in a row. A perfect program earns +30, one mistake +20, more +10.
+- **Bug Hunt:** the same freeze and growing cost. A first-try fix earns +25, one mistake +15, more +10.
+- **Teacher screen sizing:** compact settings rows, Start button at the top of the Players card, and a scrolling player grid. With more than 6 players, the leaderboard and results list switch to compact multi-column cards. Tested with 14 players at 1920×1080, 1366×768 and 1280×720.
+- **Tablet sizing:** in landscape, a question with a picture puts the picture beside the answers. Answer tiles and text scale with screen height, and the hint label shortens on narrow screens.
+
+### Fixed
+- On Hard, the 50/50 power-up could still appear even though Hard has no hints.
+- The power-up "You found…" message showed a giant icon.
+- Removed unused styling from the old lobby.
+
 ## v2.2.0 — 11 December 2026
 
 ### Changed

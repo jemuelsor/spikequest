@@ -5,10 +5,17 @@ A timed class quiz game for LEGO® SPIKE™ Prime robotics lessons. Students joi
 **Play:** https://jemuelsor.github.io/spikequest/
 **Teacher screen:** https://jemuelsor.github.io/spikequest/#host
 
-## What's new in v2.2.0
+## What's new in v2.3.0
 
-- **Hints depend on difficulty:** Easy 25 points, Normal and Mixed 50, Hard has no hints.
-- **New teacher screen:** big join-code tiles, grouped settings, player cards, and a live class stats strip (players, questions answered, class accuracy) that parents can read from outside.
+- **Pictures:** 49 of the 87 questions now have a diagram (hub, sensors, motors, word blocks, gears, wheels). The diagrams support the question without giving the answer away.
+- **Clearer hints:** the cost is shown on the Hint button, there's a one-time tip for each player, and the removed answer **cracks**.
+- **Skill challenge reward:** reach 150 coins in a challenge to earn a skill star, plus a free hint (or a streak shield on Hard).
+- **Anti-spam:** tapping Next during the wait adds time. Block Builder has decoy blocks, and Block Builder and Bug Hunt freeze for a moment after a wrong tap, with bigger costs for repeated wrong taps.
+- **Fits the screen:** the teacher screen fits 1280×720 to 1920×1080 projectors with a full class, and questions with pictures fit on tablets in both orientations.
+
+### Also in v2.2.0
+- Hints depend on difficulty: Easy 25 points, Normal and Mixed 50, Hard has no hints.
+- New teacher screen with big join-code tiles and a live class stats strip.
 
 ### Also in v2.1.0
 - Difficulty setting: Easy, Normal, Hard or Mixed
@@ -55,9 +62,10 @@ Questions are saved on the computer you typed them on. Tablets receive them auto
 | Level 1 / 2 / 3 question | 100 / 150 / 200 |
 | Streak bonus | +10 for 2 in a row, up to +50 |
 | Hint (removes a wrong answer) | Easy −25 · Normal/Mixed −50 · Hard: no hints. A correct answer always still scores |
-| Skill challenge | up to 150 |
+| Skill challenge | up to 150. Reaching 150 earns a skill star and a free hint (streak shield on Hard) |
+| Block Builder / Bug Hunt wrong tap | −5, then −10, then −15 in a row |
 
-After a wrong answer, Next stays locked for 3 seconds (5 seconds after 3 wrong in a row), so guessing fast doesn't pay.
+After a wrong answer, Next stays locked for 3 seconds (5 seconds after 3 wrong in a row), so guessing fast doesn't pay. The first early tap shows a warning, and each tap after that adds 1 second (up to 5 extra seconds).
 
 ## Good to know
 - **Internet and Wi-Fi:** tablets connect to the teacher screen peer-to-peer using the free PeerJS service, and the QR code comes from a free online library. Some school networks block peer-to-peer connections, so test with one tablet before your first class.
@@ -77,7 +85,7 @@ Quest is built so more LEGO kits can be added. All SPIKE Prime content sits in o
 ## Updating
 1. Upload the new `index.html` (and any changed files) with **Add file → Upload files**.
 2. Add a new section at the top of `CHANGELOG.md`, and update `version` in the `KITS` block.
-3. Create a matching release under **Releases → Draft a new release**, for example `v2.2.0`.
+3. Create a matching release under **Releases → Draft a new release**, for example `v2.3.0`.
 
 ---
 Made for School of Robotics classes. LEGO® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor or endorse this project.
